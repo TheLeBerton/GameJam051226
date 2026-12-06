@@ -7,6 +7,12 @@
 [ext_resource type="Script" uid="uid://cnw2w8djj7ibd" path="res://playground/playground_collision.gd" id="3_ue4rx"]
 [ext_resource type="Script" uid="uid://3x5tbgadfxuu" path="res://corner/draw_corners.gd" id="3_ywh4s"]
 [ext_resource type="PackedScene" uid="uid://brnf2s6m5wuwm" path="res://corner/corner.tscn" id="5_4sclt"]
+[ext_resource type="Script" uid="uid://bpea5xbrgygue" path="res://deploy_flippers.gd" id="5_sjiej"]
+[ext_resource type="PackedScene" uid="uid://dkvamf7vl16a" path="res://flipper/flipper.tscn" id="9_4sv2p"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_sjiej"]
+friction = 0.2
+bounce = 0.9
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_w0p2i"]
 
@@ -17,13 +23,14 @@ layer = -1
 script = ExtResource("1_ywh4s")
 corner_scene = ExtResource("5_4sclt")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="Canvas" unique_id=1812182106]
+[node name="PlayGroundBody" type="StaticBody2D" parent="Canvas" unique_id=1812182106]
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Canvas/StaticBody2D" unique_id=2012036286]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Canvas/PlayGroundBody" unique_id=2012036286]
 build_mode = 1
+polygon = PackedVector2Array(0, 0, 1152, 0, 1152, 648, 0, 648)
 script = ExtResource("3_ue4rx")
 
-[node name="BoardBackground" type="ColorRect" parent="Canvas" unique_id=1556674630]
+[node name="PlayGroundBackground" type="ColorRect" parent="Canvas" unique_id=1556674630]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -34,7 +41,22 @@ grow_vertical = 2
 script = ExtResource("3_ywh4s")
 corner_scene = ExtResource("5_4sclt")
 
+[node name="Flippers" type="Node" parent="Canvas" unique_id=170062191]
+script = ExtResource("5_sjiej")
+
+[node name="FlipperLeft" parent="Canvas/Flippers" unique_id=704781322 instance=ExtResource("9_4sv2p")]
+position = Vector2(4.000001, 199)
+rotation = 1.5707964
+
+[node name="FlipperRight" parent="Canvas/Flippers" unique_id=540201820 instance=ExtResource("9_4sv2p")]
+position = Vector2(5, 449)
+rotation = -1.5707964
+
 [node name="RigidBody2D" type="RigidBody2D" parent="Canvas" unique_id=216852896]
+position = Vector2(100, 150)
+mass = 0.3
+physics_material_override = SubResource("PhysicsMaterial_sjiej")
+gravity_scale = 0.2
 script = ExtResource("1_7a4el")
 
 [node name="Sprite2D" type="Sprite2D" parent="Canvas/RigidBody2D" unique_id=1858760868]

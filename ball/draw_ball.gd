@@ -1,3 +1,4 @@
+@tool
 extends Sprite2D
 
 @export var radius := 10.0
@@ -7,6 +8,4 @@ extends Sprite2D
 
 func _draw() -> void:
 	draw_circle(Vector2.ZERO, radius, color)
-	pass
-func _ready() -> void:
 	pass

@@ -1,9 +1,9 @@
 @tool
 extends RigidBody2D
 
-@export var length := 100.0 :
+@export_range(0.01, 1.0) var length_ratio := 0.15 :
 	set(value) :
-		length = value
+		length_ratio = value
 		queue_redraw()
 @export var max_width := 24.0 : 
 	set(v) : 
@@ -15,7 +15,15 @@ extends RigidBody2D
 		queue_redraw()
 @export var color := Color.BLACK
 
-func get_point() -> PackedVector2Array : 
+func _screen_size() -> Vector2:
+	if Engine.is_editor_hint():
+		return Vector2(
+			ProjectSettings.get_setting("display/window/size/viewport_width"),
+			ProjectSettings.get_setting("display/window/size/viewport_height"))
+	return get_viewport().get_visible_rect().size
+	
+func get_point() -> PackedVector2Array :
+	var length =  _screen_size().y * length_ratio
 	return PackedVector2Array ([
 		Vector2(0, -max_width / 2), 
 		Vector2(length, -min_width /2),

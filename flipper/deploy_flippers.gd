@@ -3,29 +3,23 @@ extends Node
 
 @export var flipper_left : RigidBody2D
 @export var flipper_right : RigidBody2D
+@onready var flipper_left_rotation := flipper_left.rotation
+@onready var fliper_right_rotation := flipper_right.rotation
+var left_anim : Tween
+var rigth_anim : Tween 
 
-# Timer rotation left
-# timer rotation right
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
-
-func _input(event: InputEvent) -> void:
+func _flip(flipper : RigidBody2D, rest : float, angle : float, current : Tween) -> Tween :
+	if current :
+		current.kill()
+		
+	var tween = flipper.create_tween()
+	tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	tween.tween_property(flipper, "rotation", rest + angle, 0.15)
+	tween.tween_property(flipper, "rotation", rest, 0.2)
+	return tween
+	
+func _unhandled_input(event: InputEvent) -> void :
 	if Input.is_action_just_pressed("bumper_left"):
-		var tween = flipper_left.create_tween()
-		var rot = flipper_left.rotation
-		tween.tween_property(flipper_left, "rotation", rot - deg_to_rad(90), 0.3)
-		tween.tween_property(flipper_left, "rotation", rot, 0.3)
-		print(flipper_left.rotation)
+		left_anim = _flip(flipper_left, flipper_left_rotation, deg_to_rad(-90), left_anim)
 	elif Input.is_action_just_pressed("bumper_right"):
-		var tween = flipper_right.create_tween()
-		var rot = flipper_right.rotation
-		tween.tween_property(flipper_right, "rotation", rot - deg_to_rad(-90), 0.3)
-		tween.tween_property(flipper_right, "rotation", rot, 0.3)
+		rigth_anim = _flip(flipper_right, fliper_right_rotation, deg_to_rad(90), rigth_anim)

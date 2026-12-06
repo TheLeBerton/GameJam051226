@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://3x5tbgadfxuu" path="res://corner/draw_corners.gd" id="3_ywh4s"]
 [ext_resource type="PackedScene" uid="uid://brnf2s6m5wuwm" path="res://corner/corner.tscn" id="5_4sclt"]
 [ext_resource type="Script" uid="uid://bpea5xbrgygue" path="res://flipper/deploy_flippers.gd" id="5_sjiej"]
+[ext_resource type="PackedScene" uid="uid://c5bev8p07o7hx" path="res://bouncer/bouncybounce/bouncy_bounce.tscn" id="8_62wn8"]
 [ext_resource type="PackedScene" uid="uid://dkvamf7vl16a" path="res://flipper/flipper.tscn" id="9_4sv2p"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_sjiej"]
@@ -51,13 +52,15 @@ flipper_right = NodePath("FlipperRight")
 [node name="FlipperLeft" parent="Canvas/Flippers" unique_id=704781322 instance=ExtResource("9_4sv2p")]
 position = Vector2(4.000001, 199)
 rotation = 1.5707964
+length_ratio = 0.17
 
 [node name="FlipperRight" parent="Canvas/Flippers" unique_id=540201820 instance=ExtResource("9_4sv2p")]
 position = Vector2(5, 449)
 rotation = -1.5707964
+length_ratio = 0.17
 
 [node name="RigidBody2D" type="RigidBody2D" parent="Canvas" unique_id=216852896]
-position = Vector2(100, 150)
+position = Vector2(80, 150)
 mass = 0.3
 physics_material_override = SubResource("PhysicsMaterial_sjiej")
 gravity_scale = 0.2
@@ -65,7 +68,17 @@ script = ExtResource("1_7a4el")
 
 [node name="Sprite2D" type="Sprite2D" parent="Canvas/RigidBody2D" unique_id=1858760868]
 script = ExtResource("1_tjn2e")
+radius = 12.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Canvas/RigidBody2D" unique_id=1128743660]
 shape = SubResource("CircleShape2D_w0p2i")
 script = ExtResource("3_kwhh3")
+
+[node name="BouncyBounce" parent="Canvas" unique_id=1187240328 instance=ExtResource("8_62wn8")]
+position = Vector2(399, 191)
+
+[node name="BouncyBounce2" parent="Canvas" unique_id=439919048 instance=ExtResource("8_62wn8")]
+position = Vector2(632, 542)
+
+[node name="BouncyBounce3" parent="Canvas" unique_id=1123187295 instance=ExtResource("8_62wn8")]
+position = Vector2(766, 280)

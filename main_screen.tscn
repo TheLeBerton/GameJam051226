@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://niwr6hpxunlc" path="res://ball/draw_ball.gd" id="1_tjn2e"]
 [ext_resource type="Script" uid="uid://465wmcahghv6" path="res://canvas.gd" id="1_ywh4s"]
 [ext_resource type="Script" uid="uid://cylbayhe65i8d" path="res://ball/ball_collisionshape.gd" id="3_kwhh3"]
-[ext_resource type="Script" uid="uid://3x5tbgadfxuu" path="res://draw_corners.gd" id="3_ywh4s"]
+[ext_resource type="Script" uid="uid://3x5tbgadfxuu" path="res://corner/draw_corners.gd" id="3_ywh4s"]
 [ext_resource type="PackedScene" uid="uid://brnf2s6m5wuwm" path="res://corner/corner.tscn" id="5_4sclt"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_w0p2i"]

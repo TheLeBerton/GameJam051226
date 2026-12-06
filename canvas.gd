@@ -1,12 +1,18 @@
 @tool
-extends Node
+extends CanvasLayer
 
 @export var corner_scene: PackedScene
 
+func _screen_size() -> Vector2:
+	if Engine.is_editor_hint():
+		return Vector2(
+			ProjectSettings.get_setting("display/window/size/viewport_width"),
+			ProjectSettings.get_setting("display/window/size/viewport_height"))
+	return get_viewport().get_visible_rect().size
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	var size := get_parent().get_viewport().get_visible_rect().size
+	var size := _screen_size()
 	var positions := [
 		[Vector2(0, 0), 0.0],
 		[Vector2(size.x, 0), PI / 2],
@@ -17,8 +23,7 @@ func _ready() -> void:
 		var corner := corner_scene.instantiate()
 		corner.position = pos[0]
 		corner.rotation = pos[1]
-		corner.owner = get_tree().edited_scene_root
-		add_child(corner)
+		$Corners.add_child(corner)
 		
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

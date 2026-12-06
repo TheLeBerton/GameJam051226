@@ -3,8 +3,8 @@ extends RigidBody2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	self.position.x = 50.0
-	self.position.y = 20.0
+	self.position.x = 100.0
+	self.position.y = 150.0
 	pass # Replace with function body.
 
 

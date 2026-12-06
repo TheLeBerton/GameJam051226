@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://b1nmebt82q36n" path="res://ball_core.gd" id="1_7a4el"]
 [ext_resource type="Script" uid="uid://niwr6hpxunlc" path="res://ball/draw_ball.gd" id="1_tjn2e"]
+[ext_resource type="Script" uid="uid://465wmcahghv6" path="res://canvas.gd" id="1_ywh4s"]
 [ext_resource type="Script" uid="uid://cylbayhe65i8d" path="res://ball/ball_collisionshape.gd" id="3_kwhh3"]
-[ext_resource type="Script" uid="uid://c5b46s65ynyag" path="res://corners.gd" id="4_kwhh3"]
 [ext_resource type="PackedScene" uid="uid://brnf2s6m5wuwm" path="res://corner.tscn" id="5_4sclt"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_w0p2i"]
@@ -12,6 +12,8 @@
 
 [node name="Canvas" type="CanvasLayer" parent="." unique_id=932391952]
 layer = -1
+script = ExtResource("1_ywh4s")
+corner_scene = ExtResource("5_4sclt")
 
 [node name="BoardBackground" type="ColorRect" parent="Canvas" unique_id=1556674630]
 anchors_preset = 15
@@ -31,5 +33,3 @@ shape = SubResource("CircleShape2D_w0p2i")
 script = ExtResource("3_kwhh3")
 
 [node name="Corners" type="Node" parent="Canvas" unique_id=1270027749]
-script = ExtResource("4_kwhh3")
-corner_scene = ExtResource("5_4sclt")

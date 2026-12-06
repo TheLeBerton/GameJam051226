@@ -1,8 +1,11 @@
 @tool
 extends StaticBody2D
 
-@export var size := 200.0
+@export var size := 400.0
 @export var color := Color.GREEN
+
+func _ready() -> void:
+	_rebuild()
 
 func _points() -> PackedVector2Array:
 	return [Vector2.ZERO, Vector2(size, 0), Vector2(0, size)]

@@ -4,5 +4,6 @@
 
 [node name="Corner" type="StaticBody2D" unique_id=70191222]
 script = ExtResource("1_u2gga")
+size = 200.0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=975789843]

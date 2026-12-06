@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://niwr6hpxunlc" path="res://ball/draw_ball.gd" id="1_tjn2e"]
 [ext_resource type="Script" uid="uid://465wmcahghv6" path="res://canvas.gd" id="1_ywh4s"]
 [ext_resource type="Script" uid="uid://cylbayhe65i8d" path="res://ball/ball_collisionshape.gd" id="3_kwhh3"]
+[ext_resource type="Script" uid="uid://cnw2w8djj7ibd" path="res://playground/playground_collision.gd" id="3_ue4rx"]
 [ext_resource type="Script" uid="uid://3x5tbgadfxuu" path="res://corner/draw_corners.gd" id="3_ywh4s"]
 [ext_resource type="PackedScene" uid="uid://brnf2s6m5wuwm" path="res://corner/corner.tscn" id="5_4sclt"]
 
@@ -15,6 +16,12 @@
 layer = -1
 script = ExtResource("1_ywh4s")
 corner_scene = ExtResource("5_4sclt")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Canvas" unique_id=1812182106]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Canvas/StaticBody2D" unique_id=2012036286]
+build_mode = 1
+script = ExtResource("3_ue4rx")
 
 [node name="BoardBackground" type="ColorRect" parent="Canvas" unique_id=1556674630]
 anchors_preset = 15

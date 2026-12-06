@@ -16,7 +16,9 @@ func _ready() -> void:
 
 func _points() -> PackedVector2Array:
 	var size = _screen_size()
-	return [Vector2.ZERO, Vector2(size.x * size_ratio, 0), Vector2(0, size.y * size_ratio)]
+	var maxsize = size.x if size.x < size.y else size.y
+	maxsize *= size_ratio
+	return [Vector2.ZERO, Vector2(maxsize, 0), Vector2(0, maxsize)]
 	
 func _rebuild():
 	$CollisionPolygon2D.polygon = _points()

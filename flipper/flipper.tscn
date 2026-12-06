@@ -15,5 +15,5 @@ min_width = 5.0
 script = ExtResource("1_k1x16")
 
 [node name="CollisionShape2D" type="CollisionPolygon2D" parent="." unique_id=86036841]
-polygon = PackedVector2Array(0, -2.5, 100, -5, 100, 5, 0, 2.5)
+polygon = PackedVector2Array(0, -5, 100, -2.5, 100, 2.5, 0, 5)
 script = ExtResource("2_1ehra")

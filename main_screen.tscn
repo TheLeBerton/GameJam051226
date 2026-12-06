@@ -43,8 +43,10 @@ grow_vertical = 2
 script = ExtResource("3_ywh4s")
 corner_scene = ExtResource("5_4sclt")
 
-[node name="Flippers" type="Node" parent="Canvas" unique_id=170062191]
+[node name="Flippers" type="Node" parent="Canvas" unique_id=170062191 node_paths=PackedStringArray("flipper_left", "flipper_right")]
 script = ExtResource("5_sjiej")
+flipper_left = NodePath("FlipperLeft")
+flipper_right = NodePath("FlipperRight")
 
 [node name="FlipperLeft" parent="Canvas/Flippers" unique_id=704781322 instance=ExtResource("9_4sv2p")]
 position = Vector2(4.000001, 199)

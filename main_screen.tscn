@@ -3,67 +3,33 @@
 [ext_resource type="Script" uid="uid://b1nmebt82q36n" path="res://ball_core.gd" id="1_7a4el"]
 [ext_resource type="Script" uid="uid://niwr6hpxunlc" path="res://ball/draw_ball.gd" id="1_tjn2e"]
 [ext_resource type="Script" uid="uid://cylbayhe65i8d" path="res://ball/ball_collisionshape.gd" id="3_kwhh3"]
+[ext_resource type="Script" uid="uid://c5b46s65ynyag" path="res://corners.gd" id="4_kwhh3"]
+[ext_resource type="PackedScene" uid="uid://brnf2s6m5wuwm" path="res://corner.tscn" id="5_4sclt"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_w0p2i"]
 
 [node name="MainScreen" type="Node" unique_id=1504401650]
 
-[node name="Control" type="Control" parent="." unique_id=1641129135]
-layout_mode = 3
+[node name="Canvas" type="CanvasLayer" parent="." unique_id=932391952]
+layer = -1
+
+[node name="BoardBackground" type="ColorRect" parent="Canvas" unique_id=1556674630]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="BoardBackground" type="ColorRect" parent="Control" unique_id=1556674630]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="RigidBody2D" type="RigidBody2D" parent="Control" unique_id=216852896]
+[node name="RigidBody2D" type="RigidBody2D" parent="Canvas" unique_id=216852896]
 script = ExtResource("1_7a4el")
 
-[node name="Sprite2D" type="Sprite2D" parent="Control/RigidBody2D" unique_id=1858760868]
+[node name="Sprite2D" type="Sprite2D" parent="Canvas/RigidBody2D" unique_id=1858760868]
 script = ExtResource("1_tjn2e")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Control/RigidBody2D" unique_id=1128743660]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Canvas/RigidBody2D" unique_id=1128743660]
 shape = SubResource("CircleShape2D_w0p2i")
 script = ExtResource("3_kwhh3")
 
-[node name="Corners" type="Node" parent="." unique_id=1270027749]
-
-[node name="CornerTL" type="StaticBody2D" parent="Corners" unique_id=405727882]
-
-[node name="Polygon2D" type="Polygon2D" parent="Corners/CornerTL" unique_id=1067771053]
-position = Vector2(-15, -10)
-color = Color(0.07450981, 1, 0, 1)
-polygon = PackedVector2Array(374, -2, 0, 304, 0, -1)
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Corners/CornerTL" unique_id=1977014183]
-position = Vector2(-15, -11)
-polygon = PackedVector2Array(374, -2, 0, 304, 0, -1)
-
-[node name="CornerBL" type="StaticBody2D" parent="Corners" unique_id=15296249]
-
-[node name="Polygon2D2" type="Polygon2D" parent="Corners/CornerBL" unique_id=993872518]
-position = Vector2(-14, 411)
-color = Color(0.07450981, 1, 0, 1)
-polygon = PackedVector2Array(376, 303, 0, 304, 0, -1)
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Corners/CornerBL" unique_id=311324263]
-position = Vector2(-14, 411)
-polygon = PackedVector2Array(376, 303, 0, 304, 0, -1)
-
-[node name="Polygon2D4" type="Polygon2D" parent="Corners" unique_id=1319543663]
-position = Vector2(791, 418)
-color = Color(0.07450981, 1, 0, 1)
-polygon = PackedVector2Array(374, -2, 0, 304, 377, 303)
-
-[node name="Polygon2D5" type="Polygon2D" parent="Corners" unique_id=366213726]
-position = Vector2(796, -12)
-color = Color(0.07450981, 1, 0, 1)
-polygon = PackedVector2Array(374, -2, -30, 1, 377, 303)
+[node name="Corners" type="Node" parent="Canvas" unique_id=1270027749]
+script = ExtResource("4_kwhh3")
+corner_scene = ExtResource("5_4sclt")

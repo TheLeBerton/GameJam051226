@@ -3,6 +3,8 @@ extends CanvasLayer
 
 @export var corner_scene: PackedScene
 
+
+	
 func _screen_size() -> Vector2:
 	if Engine.is_editor_hint():
 		return Vector2(

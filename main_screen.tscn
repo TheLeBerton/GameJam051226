@@ -51,10 +51,12 @@ flipper_right = NodePath("FlipperRight")
 [node name="FlipperLeft" parent="Canvas/Flippers" unique_id=704781322 instance=ExtResource("9_4sv2p")]
 position = Vector2(4.000001, 199)
 rotation = 1.5707964
+length_ratio = 0.16
 
 [node name="FlipperRight" parent="Canvas/Flippers" unique_id=540201820 instance=ExtResource("9_4sv2p")]
 position = Vector2(5, 449)
 rotation = -1.5707964
+length_ratio = 0.16
 
 [node name="RigidBody2D" type="RigidBody2D" parent="Canvas" unique_id=216852896]
 position = Vector2(100, 150)

@@ -3,6 +3,7 @@ extends Node
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	await get_tree().process_frame
 	print(DisplayServer.window_get_size())
 	pass # Replace with function body.
 

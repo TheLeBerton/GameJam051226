@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://vkgjhgqea6gg"]
 
+[ext_resource type="Script" uid="uid://b2qrfkec1svoo" path="res://main_screen.gd" id="1_0osx7"]
 [ext_resource type="Script" uid="uid://b1nmebt82q36n" path="res://ball_core.gd" id="1_7a4el"]
 [ext_resource type="Script" uid="uid://niwr6hpxunlc" path="res://ball/draw_ball.gd" id="1_tjn2e"]
 [ext_resource type="Script" uid="uid://465wmcahghv6" path="res://canvas.gd" id="1_ywh4s"]
@@ -7,7 +8,7 @@
 [ext_resource type="Script" uid="uid://cnw2w8djj7ibd" path="res://playground/playground_collision.gd" id="3_ue4rx"]
 [ext_resource type="Script" uid="uid://3x5tbgadfxuu" path="res://corner/draw_corners.gd" id="3_ywh4s"]
 [ext_resource type="PackedScene" uid="uid://brnf2s6m5wuwm" path="res://corner/corner.tscn" id="5_4sclt"]
-[ext_resource type="Script" uid="uid://bpea5xbrgygue" path="res://deploy_flippers.gd" id="5_sjiej"]
+[ext_resource type="Script" uid="uid://bpea5xbrgygue" path="res://flipper/deploy_flippers.gd" id="5_sjiej"]
 [ext_resource type="PackedScene" uid="uid://dkvamf7vl16a" path="res://flipper/flipper.tscn" id="9_4sv2p"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_sjiej"]
@@ -17,6 +18,7 @@ bounce = 0.9
 [sub_resource type="CircleShape2D" id="CircleShape2D_w0p2i"]
 
 [node name="MainScreen" type="Node" unique_id=1504401650]
+script = ExtResource("1_0osx7")
 
 [node name="Canvas" type="CanvasLayer" parent="." unique_id=932391952]
 layer = -1

@@ -13,7 +13,6 @@ func _eat_that_ball(body: Node2D) -> void:
 		return
 	body.set_deferred("freeze", true)
 	body.set_deferred("global_position", global_position)
-	print("EATEN")
 	get_tree().create_timer(cooldown).timeout.connect(_shoot_the_ball.bind(body))
 	
 func _shoot_the_ball(body: RigidBody2D) -> void:

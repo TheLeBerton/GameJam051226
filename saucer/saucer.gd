@@ -9,7 +9,7 @@ func _ready() -> void:
 	body_entered.connect(_eat_that_ball)
 
 func _eat_that_ball(body: Node2D) -> void:
-	if not (body is RigidBody2D):
+	if not body.is_in_group("ball"):
 		return
 	body.set_deferred("freeze", true)
 	body.set_deferred("global_position", global_position)

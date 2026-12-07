@@ -17,11 +17,5 @@ func _eat_that_ball(body: Node2D) -> void:
 	get_tree().create_timer(cooldown).timeout.connect(_shoot_the_ball.bind(body))
 	
 func _shoot_the_ball(body: RigidBody2D) -> void:
-	body.set_deferred("freeze", false)
-	var vel : Vector2 = body.linear_velocity
-	var vel_dot := vel.dot(direction)
-	if vel_dot > 0.0:
-		return
-	
-	vel -= direction * vel_dot
-	body.linear_velocity = vel + direction * force
+	body.freeze = false
+	body.linear_velocity = direction.normalized() * force

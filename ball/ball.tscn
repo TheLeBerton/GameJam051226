@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://vaks20upd75u"]
 
-[ext_resource type="Script" uid="uid://b1nmebt82q36n" path="res://ball_core.gd" id="1_biv8x"]
+[ext_resource type="Script" uid="uid://b1nmebt82q36n" path="res://ball/ball_core.gd" id="1_biv8x"]
 [ext_resource type="Script" uid="uid://niwr6hpxunlc" path="res://ball/draw_ball.gd" id="2_6xd6y"]
 [ext_resource type="Script" uid="uid://cylbayhe65i8d" path="res://ball/ball_collisionshape.gd" id="3_0p2w7"]
 

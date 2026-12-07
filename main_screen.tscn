@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://c5bev8p07o7hx" path="res://bouncer/bouncybounce/bouncy_bounce.tscn" id="8_62wn8"]
 [ext_resource type="PackedScene" uid="uid://dkvamf7vl16a" path="res://flipper/flipper.tscn" id="9_4sv2p"]
 [ext_resource type="PackedScene" uid="uid://cry4glbkxpd77" path="res://bouncer/megabounce/mega_bounce.tscn" id="12_sj757"]
+[ext_resource type="PackedScene" uid="uid://dnnajc275leqs" path="res://saucer/saucer.tscn" id="13_ups6l"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_sjiej"]
 friction = 0.2
@@ -90,3 +91,6 @@ position = Vector2(282, 638)
 [node name="MegaBounce2" parent="Canvas" unique_id=25239431 instance=ExtResource("12_sj757")]
 position = Vector2(421, 13)
 rotation = 3.1415927
+
+[node name="Saucer" parent="Canvas" unique_id=181065192 instance=ExtResource("13_ups6l")]
+position = Vector2(81, 210)

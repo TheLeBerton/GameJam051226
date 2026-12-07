@@ -5,12 +5,18 @@
 [ext_resource type="Script" uid="uid://cnw2w8djj7ibd" path="res://playground/playground_collision.gd" id="3_ue4rx"]
 [ext_resource type="Script" uid="uid://3x5tbgadfxuu" path="res://corner/draw_corners.gd" id="3_ywh4s"]
 [ext_resource type="PackedScene" uid="uid://brnf2s6m5wuwm" path="res://corner/corner.tscn" id="5_4sclt"]
-[ext_resource type="Script" uid="uid://bpea5xbrgygue" path="res://flipper/deploy_flippers.gd" id="5_sjiej"]
+[ext_resource type="Script" uid="uid://bpea5xbrgygue" path="res://flipper/control_flippers.gd" id="5_sjiej"]
 [ext_resource type="PackedScene" uid="uid://c5bev8p07o7hx" path="res://bouncer/bouncybounce/bouncy_bounce.tscn" id="8_62wn8"]
 [ext_resource type="PackedScene" uid="uid://vaks20upd75u" path="res://ball/ball.tscn" id="8_sj757"]
+[ext_resource type="Script" uid="uid://b7cj0n5oxggly" path="res://flipper/ai_flipper.gd" id="8_ups6l"]
 [ext_resource type="PackedScene" uid="uid://dkvamf7vl16a" path="res://flipper/flipper.tscn" id="9_4sv2p"]
+[ext_resource type="Script" uid="uid://dtjgf0sbfjubq" path="res://detection_component.gd" id="9_7sxnj"]
 [ext_resource type="PackedScene" uid="uid://cry4glbkxpd77" path="res://bouncer/megabounce/mega_bounce.tscn" id="12_sj757"]
 [ext_resource type="PackedScene" uid="uid://dnnajc275leqs" path="res://saucer/saucer.tscn" id="13_ups6l"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qo28a"]
+radius = 77.630005
+height = 366.0
 
 [node name="MainScreen" type="Node" unique_id=1504401650]
 script = ExtResource("1_0osx7")
@@ -46,15 +52,36 @@ flipper_right = NodePath("FlipperRight")
 [node name="FlipperLeft" parent="Canvas/Flippers" unique_id=704781322 instance=ExtResource("9_4sv2p")]
 position = Vector2(4.000001, 199)
 rotation = 1.5707964
-length_ratio = 0.17
+length_ratio = 0.18000000000000002
 
 [node name="FlipperRight" parent="Canvas/Flippers" unique_id=540201820 instance=ExtResource("9_4sv2p")]
 position = Vector2(5, 449)
 rotation = -1.5707964
-length_ratio = 0.17
+length_ratio = 0.18000000000000002
+
+[node name="EnnemyFlippers" type="Node" parent="Canvas" unique_id=525616909 node_paths=PackedStringArray("detection_component")]
+script = ExtResource("8_ups6l")
+detection_component = NodePath("Area2D")
+
+[node name="Flipper" parent="Canvas/EnnemyFlippers" unique_id=451632496 instance=ExtResource("9_4sv2p")]
+position = Vector2(1147.0001, 194.00002)
+rotation = 1.5707964
+length_ratio = 0.18000000000000002
+
+[node name="Flipper2" parent="Canvas/EnnemyFlippers" unique_id=1061011560 instance=ExtResource("9_4sv2p")]
+position = Vector2(1147, 453)
+rotation = -1.5707964
+length_ratio = 0.18000000000000002
+
+[node name="Area2D" type="Area2D" parent="Canvas/EnnemyFlippers" unique_id=2013512306]
+position = Vector2(1073.37, 321)
+script = ExtResource("9_7sxnj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Canvas/EnnemyFlippers/Area2D" unique_id=49178369]
+shape = SubResource("CapsuleShape2D_qo28a")
 
 [node name="Ball" parent="Canvas" unique_id=215308065 instance=ExtResource("8_sj757")]
-position = Vector2(80, 149)
+position = Vector2(38, 288)
 
 [node name="BouncyBounce" parent="Canvas" unique_id=1187240328 instance=ExtResource("8_62wn8")]
 position = Vector2(399, 191)
@@ -71,4 +98,7 @@ major = 390
 minor = 30
 
 [node name="Saucer" parent="Canvas" unique_id=181065192 instance=ExtResource("13_ups6l")]
-position = Vector2(81, 210)
+position = Vector2(264, 204)
+force = null
+cooldown = null
+direction = null

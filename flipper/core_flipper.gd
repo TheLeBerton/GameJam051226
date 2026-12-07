@@ -30,3 +30,13 @@ func get_point() -> PackedVector2Array :
 		Vector2(length, min_width / 2),
 		Vector2(0, max_width / 2)
 	])
+	
+func flip(flipper : RigidBody2D, rest : float, angle : float, current : Tween) -> Tween :
+	if current :
+		current.kill()
+		
+	var tween = flipper.create_tween()
+	tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	tween.tween_property(flipper, "rotation", rest + angle, 0.15)
+	tween.tween_property(flipper, "rotation", rest, 0.2)
+	return tween

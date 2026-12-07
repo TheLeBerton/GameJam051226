@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dnnajc275leqs"]
+
+[ext_resource type="Script" uid="uid://cdxkw74lih6tj" path="res://saucer/saucer.gd" id="1_48ktr"]
+[ext_resource type="Script" uid="uid://c5b75o4th4tpi" path="res://saucer/draw_saucer.gd" id="1_m5k8m"]
+[ext_resource type="Script" uid="uid://dew8ha2r13enq" path="res://saucer/saucer_collision.gd" id="2_e1qcu"]
+
+[node name="Saucer" type="Area2D" unique_id=1616136814]
+script = ExtResource("1_48ktr")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1285199216]
+script = ExtResource("1_m5k8m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1334680768]
+script = ExtResource("2_e1qcu")

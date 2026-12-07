@@ -10,7 +10,7 @@ bounce = 0.9
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_w0p2i"]
 
-[node name="Ball" type="RigidBody2D" unique_id=215308065]
+[node name="Ball" type="RigidBody2D" unique_id=215308065 groups=["ball"]]
 mass = 0.3
 physics_material_override = SubResource("PhysicsMaterial_sjiej")
 gravity_scale = 0.2

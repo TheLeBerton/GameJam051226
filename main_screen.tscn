@@ -1,24 +1,16 @@
 [gd_scene format=3 uid="uid://vkgjhgqea6gg"]
 
 [ext_resource type="Script" uid="uid://b2qrfkec1svoo" path="res://main_screen.gd" id="1_0osx7"]
-[ext_resource type="Script" uid="uid://b1nmebt82q36n" path="res://ball_core.gd" id="1_7a4el"]
-[ext_resource type="Script" uid="uid://niwr6hpxunlc" path="res://ball/draw_ball.gd" id="1_tjn2e"]
 [ext_resource type="Script" uid="uid://465wmcahghv6" path="res://canvas.gd" id="1_ywh4s"]
-[ext_resource type="Script" uid="uid://cylbayhe65i8d" path="res://ball/ball_collisionshape.gd" id="3_kwhh3"]
 [ext_resource type="Script" uid="uid://cnw2w8djj7ibd" path="res://playground/playground_collision.gd" id="3_ue4rx"]
 [ext_resource type="Script" uid="uid://3x5tbgadfxuu" path="res://corner/draw_corners.gd" id="3_ywh4s"]
 [ext_resource type="PackedScene" uid="uid://brnf2s6m5wuwm" path="res://corner/corner.tscn" id="5_4sclt"]
 [ext_resource type="Script" uid="uid://bpea5xbrgygue" path="res://flipper/deploy_flippers.gd" id="5_sjiej"]
 [ext_resource type="PackedScene" uid="uid://c5bev8p07o7hx" path="res://bouncer/bouncybounce/bouncy_bounce.tscn" id="8_62wn8"]
+[ext_resource type="PackedScene" uid="uid://vaks20upd75u" path="res://ball/ball.tscn" id="8_sj757"]
 [ext_resource type="PackedScene" uid="uid://dkvamf7vl16a" path="res://flipper/flipper.tscn" id="9_4sv2p"]
 [ext_resource type="PackedScene" uid="uid://cry4glbkxpd77" path="res://bouncer/megabounce/mega_bounce.tscn" id="12_sj757"]
 [ext_resource type="PackedScene" uid="uid://dnnajc275leqs" path="res://saucer/saucer.tscn" id="13_ups6l"]
-
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_sjiej"]
-friction = 0.2
-bounce = 0.9
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_w0p2i"]
 
 [node name="MainScreen" type="Node" unique_id=1504401650]
 script = ExtResource("1_0osx7")
@@ -61,20 +53,8 @@ position = Vector2(5, 449)
 rotation = -1.5707964
 length_ratio = 0.17
 
-[node name="RigidBody2D" type="RigidBody2D" parent="Canvas" unique_id=216852896]
-position = Vector2(80, 150)
-mass = 0.3
-physics_material_override = SubResource("PhysicsMaterial_sjiej")
-gravity_scale = 0.2
-script = ExtResource("1_7a4el")
-
-[node name="Sprite2D" type="Sprite2D" parent="Canvas/RigidBody2D" unique_id=1858760868]
-script = ExtResource("1_tjn2e")
-radius = 12.0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Canvas/RigidBody2D" unique_id=1128743660]
-shape = SubResource("CircleShape2D_w0p2i")
-script = ExtResource("3_kwhh3")
+[node name="Ball" parent="Canvas" unique_id=215308065 instance=ExtResource("8_sj757")]
+position = Vector2(80, 149)
 
 [node name="BouncyBounce" parent="Canvas" unique_id=1187240328 instance=ExtResource("8_62wn8")]
 position = Vector2(399, 191)

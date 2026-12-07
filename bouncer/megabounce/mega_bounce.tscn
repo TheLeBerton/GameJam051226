@@ -3,24 +3,14 @@
 [ext_resource type="Script" uid="uid://cn8rvcg8atpqp" path="res://bouncer/megabounce/core_mega_bounce.gd" id="1_blw1v"]
 [ext_resource type="Script" uid="uid://crm1januyyage" path="res://bouncer/megabounce/draw_mega_bounce.gd" id="2_eieo5"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_blw1v"]
-size = Vector2(100, 20)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_eieo5"]
-size = Vector2(105, 25)
-
 [node name="MegaBounce" type="StaticBody2D" unique_id=2138496116]
 script = ExtResource("1_blw1v")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2120899716]
 script = ExtResource("2_eieo5")
-color_ready = null
-color_not_ready = null
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2079070371]
-shape = SubResource("RectangleShape2D_blw1v")
+[node name="outer" type="CollisionPolygon2D" parent="." unique_id=1863097003]
 
 [node name="Triga" type="Area2D" parent="." unique_id=1580861513]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Triga" unique_id=1433320670]
-shape = SubResource("RectangleShape2D_eieo5")
+[node name="inner" type="CollisionPolygon2D" parent="Triga" unique_id=1837112988]

@@ -3,13 +3,44 @@ extends StaticBody2D
 
 @export var force := 1500.0
 @export var cooldown := 0.5
+@export var major := 30:
+	set(value):
+		major = value
+		_update_shape()
+@export var minor := 10:
+	set(value):
+		minor = value
+		_update_shape()
+@export var amount_point := 30:
+		set(value):
+			amount_point = value
+			_update_shape()
 
+@export var trigger_margin := 5.0: # Marge de la zone de rebond autour de l'ellipse
+	set(value):
+		trigger_margin = value
+		_update_shape()
+
+func _update_shape() -> void:
+	$Sprite2D.queue_redraw()
+	$outer.polygon = _ellipse_points(major, minor)
+	$Triga/inner.polygon = _ellipse_points(major + trigger_margin, minor + trigger_margin)
+	
 var is_bounce_ready := true:
-	set(value) :
+	set(value):
 		is_bounce_ready = value
-		$Sprite2D.queue_redraw()
+		if is_node_ready():
+			$Sprite2D.queue_redraw()
+
+func _ellipse_points(rx: float, ry: float) -> PackedVector2Array:
+	var points := PackedVector2Array()
+	for i in range(amount_point):
+		var angle := TAU * i / amount_point
+		points.append(Vector2(cos(angle) * rx, sin(angle) * ry))
+	return points
 
 func _ready() -> void:
+	_update_shape()
 	$Triga.body_entered.connect(_bounce_that_ball)
 
 func _set_is_bounce_ready() -> void:

@@ -3,11 +3,13 @@
 [ext_resource type="Script" uid="uid://cdxkw74lih6tj" path="res://saucer/saucer.gd" id="1_48ktr"]
 [ext_resource type="Script" uid="uid://c5b75o4th4tpi" path="res://saucer/draw_saucer.gd" id="1_m5k8m"]
 [ext_resource type="Script" uid="uid://dew8ha2r13enq" path="res://saucer/saucer_collision.gd" id="2_e1qcu"]
+[ext_resource type="Texture2D" uid="uid://2566kpom5lto" path="res://assets/pixel_art_saucer.png" id="2_usmcv"]
 
 [node name="Saucer" type="Area2D" unique_id=1616136814]
 script = ExtResource("1_48ktr")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1285199216]
+texture = ExtResource("2_usmcv")
 script = ExtResource("1_m5k8m")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1334680768]

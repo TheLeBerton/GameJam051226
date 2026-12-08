@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://byunab2lq0ev"]
+
+[ext_resource type="Script" uid="uid://dvi2o30frx74g" path="res://tunnel/tunnels.gd" id="1_1jyn5"]
+[ext_resource type="Script" uid="uid://bfrd7bm0se73d" path="res://tunnel/draw_tunnel.gd" id="1_i2sse"]
+[ext_resource type="Script" uid="uid://bcyf7xylae876" path="res://tunnel/a.gd" id="1_r47mm"]
+[ext_resource type="Script" uid="uid://0hfyaot6x1nb" path="res://tunnel/collision.gd" id="2_66sbi"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r47mm"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1jyn5"]
+
+[node name="Tunnels" type="Node" unique_id=1462772568]
+script = ExtResource("1_1jyn5")
+
+[node name="A" type="Area2D" parent="." unique_id=458118125 node_paths=PackedStringArray("other_collision")]
+script = ExtResource("1_r47mm")
+other_collision = NodePath("../B")
+
+[node name="Sprite" type="Sprite2D" parent="A" unique_id=1380542797]
+script = ExtResource("1_i2sse")
+
+[node name="CollisionA" type="CollisionShape2D" parent="A" unique_id=1884236534]
+shape = SubResource("CircleShape2D_r47mm")
+script = ExtResource("2_66sbi")
+
+[node name="B" type="Area2D" parent="." unique_id=1642482689 node_paths=PackedStringArray("other_collision")]
+position = Vector2(71, 0)
+script = ExtResource("1_r47mm")
+other_collision = NodePath("../A")
+
+[node name="Sprite" type="Sprite2D" parent="B" unique_id=1953989205]
+script = ExtResource("1_i2sse")
+
+[node name="CollisionB" type="CollisionShape2D" parent="B" unique_id=251617593]
+shape = SubResource("CircleShape2D_1jyn5")
+script = ExtResource("2_66sbi")

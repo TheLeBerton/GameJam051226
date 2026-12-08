@@ -14,6 +14,7 @@ extends RigidBody2D
 		min_width = v
 		queue_redraw()
 @export var color := Color.BLACK
+@export var team := "player"
 
 func _screen_size() -> Vector2:
 	if Engine.is_editor_hint():

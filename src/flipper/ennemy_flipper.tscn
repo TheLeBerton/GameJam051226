@@ -16,11 +16,13 @@ detection_component = NodePath("Area2D")
 position = Vector2(1147.0001, 194.00002)
 rotation = 1.5707964
 length_ratio = 0.18000000000000002
+team = "ai"
 
 [node name="Flipper2" parent="." unique_id=1173784580 instance=ExtResource("2_7ow40")]
 position = Vector2(1147, 453)
 rotation = -1.5707964
 length_ratio = 0.18000000000000002
+team = "ai"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=794555888]
 position = Vector2(1073.37, 321)

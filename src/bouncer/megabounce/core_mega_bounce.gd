@@ -50,7 +50,7 @@ func _set_is_bounce_ready() -> void:
 # Garde sa vitesse parallele a la plateforme et
 # impose la "force" vers le haut du node ( selon sa rotation )
 func _bounce_that_ball(body: Node2D) -> void:
-	if not is_bounce_ready or not (body is RigidBody2D):
+	if not is_bounce_ready or not (body is Ball):
 		return
 	
 	var normal := Vector2.UP.rotated(global_rotation)
@@ -61,4 +61,5 @@ func _bounce_that_ball(body: Node2D) -> void:
 	vel -= normal * vel.dot(normal)
 	body.linear_velocity = vel + normal * force
 	is_bounce_ready = false
+	ScoreManager.add_points(body.last_team, 10)
 	get_tree().create_timer(cooldown).timeout.connect(_set_is_bounce_ready)

@@ -14,6 +14,8 @@ bounce = 0.9
 mass = 0.3
 physics_material_override = SubResource("PhysicsMaterial_sjiej")
 gravity_scale = 0.2
+contact_monitor = true
+max_contacts_reported = 2
 script = ExtResource("1_biv8x")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1441798935]

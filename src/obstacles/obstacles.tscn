@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dp7sv8fi5hf3k"]
+
+[ext_resource type="PackedScene" uid="uid://c5bev8p07o7hx" path="res://src/bouncer/bouncybounce/bouncy_bounce.tscn" id="1_tmpxr"]
+[ext_resource type="PackedScene" uid="uid://cry4glbkxpd77" path="res://src/bouncer/megabounce/mega_bounce.tscn" id="2_omfou"]
+[ext_resource type="PackedScene" uid="uid://dnnajc275leqs" path="res://src/saucer/saucer.tscn" id="3_56w76"]
+[ext_resource type="PackedScene" uid="uid://byunab2lq0ev" path="res://tunnel/tunnel.tscn" id="4_dls5c"]
+
+[node name="Obstacles" type="Node2D" unique_id=713097956]
+
+[node name="BouncyBounce" parent="." unique_id=1187240328 instance=ExtResource("1_tmpxr")]
+position = Vector2(399, 191)
+
+[node name="BouncyBounce2" parent="." unique_id=812563740 instance=ExtResource("1_tmpxr")]
+position = Vector2(632, 542)
+
+[node name="BouncyBounce3" parent="." unique_id=2069128499 instance=ExtResource("1_tmpxr")]
+position = Vector2(766, 280)
+
+[node name="MegaBounce" parent="." unique_id=2138496116 instance=ExtResource("2_omfou")]
+position = Vector2(575, 648)
+major = 390
+minor = 30
+
+[node name="Saucer" parent="." unique_id=1616136814 instance=ExtResource("3_56w76")]
+position = Vector2(81, 210)
+
+[node name="Tunnels" parent="." unique_id=1462772568 instance=ExtResource("4_dls5c")]
+position_a = Vector2(200, 210)
+position_b = Vector2(830, 500)

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://874vjaykcf2n"]
+
+[ext_resource type="Script" uid="uid://c2pi5s5dsg2il" path="res://src/playfield/playfield.gd" id="1_o20o0"]
+[ext_resource type="Script" uid="uid://cnw2w8djj7ibd" path="res://src/playground/playground_collision.gd" id="2_dgj6q"]
+[ext_resource type="Script" uid="uid://3x5tbgadfxuu" path="res://src/corner/draw_corners.gd" id="3_w16qn"]
+[ext_resource type="PackedScene" uid="uid://brnf2s6m5wuwm" path="res://src/corner/corner.tscn" id="4_mx0ju"]
+
+[node name="Playfield" type="Node2D" unique_id=1181016137]
+script = ExtResource("1_o20o0")
+
+[node name="PlayGroundBody" type="StaticBody2D" parent="." unique_id=2142762]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="PlayGroundBody" unique_id=1530369596]
+build_mode = 1
+polygon = PackedVector2Array(0, 0, 1152, 0, 1152, 648, 0, 648)
+script = ExtResource("2_dgj6q")
+
+[node name="PlayGroundBackground" type="ColorRect" parent="." unique_id=1095760354]
+color = Color(0.34901962, 0.13333334, 0.15294118, 1)
+
+[node name="Corners" type="Node" parent="." unique_id=1626220815]
+script = ExtResource("3_w16qn")
+corner_scene = ExtResource("4_mx0ju")

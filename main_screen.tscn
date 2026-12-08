@@ -2,8 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b2qrfkec1svoo" path="res://main_screen.gd" id="1_0osx7"]
 [ext_resource type="Script" uid="uid://465wmcahghv6" path="res://canvas.gd" id="1_ywh4s"]
-[ext_resource type="Script" uid="uid://cnw2w8djj7ibd" path="res://src/playground/playground_collision.gd" id="3_ue4rx"]
-[ext_resource type="Script" uid="uid://3x5tbgadfxuu" path="res://src/corner/draw_corners.gd" id="3_ywh4s"]
+[ext_resource type="PackedScene" uid="uid://874vjaykcf2n" path="res://src/playfield/playfield.tscn" id="4_sjiej"]
 [ext_resource type="PackedScene" uid="uid://brnf2s6m5wuwm" path="res://src/corner/corner.tscn" id="5_4sclt"]
 [ext_resource type="PackedScene" uid="uid://cywv8ifjyd4wa" path="res://src/flipper/player_flipper.tscn" id="6_sj757"]
 [ext_resource type="PackedScene" uid="uid://dwivlcl01822e" path="res://src/flipper/ennemy_flipper.tscn" id="7_ups6l"]
@@ -18,24 +17,7 @@ layer = -1
 script = ExtResource("1_ywh4s")
 corner_scene = ExtResource("5_4sclt")
 
-[node name="PlayGroundBody" type="StaticBody2D" parent="Canvas" unique_id=1812182106]
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Canvas/PlayGroundBody" unique_id=2012036286]
-build_mode = 1
-polygon = PackedVector2Array(0, 0, 1152, 0, 1152, 648, 0, 648)
-script = ExtResource("3_ue4rx")
-
-[node name="PlayGroundBackground" type="ColorRect" parent="Canvas" unique_id=1556674630]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.34901962, 0.13333334, 0.15294118, 1)
-
-[node name="Corners" type="Node" parent="Canvas" unique_id=1270027749]
-script = ExtResource("3_ywh4s")
-corner_scene = ExtResource("5_4sclt")
+[node name="Playfield" parent="Canvas" unique_id=1181016137 instance=ExtResource("4_sjiej")]
 
 [node name="PlayerFlipper" parent="Canvas" unique_id=730178459 instance=ExtResource("6_sj757")]
 

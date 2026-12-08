@@ -35,10 +35,23 @@ offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("7_vj57n")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="Control" unique_id=2081505926]
+[node name="PlayerScore" type="RichTextLabel" parent="Control" unique_id=2081505926]
 custom_maximum_size = Vector2(100, 100)
 layout_mode = 0
 offset_right = 40.0
+offset_bottom = 40.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 25
+text = "50"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EnemyScore" type="RichTextLabel" parent="Control" unique_id=432007325]
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 1000.0
+offset_right = 1040.0
 offset_bottom = 40.0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/normal_font_size = 25

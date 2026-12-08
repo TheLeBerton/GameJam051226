@@ -10,13 +10,13 @@
 [node name="Obstacles" type="Node2D" unique_id=713097956]
 
 [node name="BouncyBounce" parent="." unique_id=1187240328 instance=ExtResource("1_tmpxr")]
-position = Vector2(630, 285)
+position = Vector2(576, 240)
 
 [node name="BouncyBounce2" parent="." unique_id=812563740 instance=ExtResource("1_tmpxr")]
-position = Vector2(847, 389)
+position = Vector2(496, 380)
 
 [node name="BouncyBounce3" parent="." unique_id=2069128499 instance=ExtResource("1_tmpxr")]
-position = Vector2(844, 179)
+position = Vector2(656, 380)
 
 [node name="MegaBounce" parent="." unique_id=2138496116 instance=ExtResource("2_omfou")]
 position = Vector2(575, 648)
@@ -24,21 +24,29 @@ major = 390
 minor = 30
 
 [node name="Saucer" parent="." unique_id=1616136814 instance=ExtResource("3_56w76")]
-position = Vector2(433, 418)
-direction = Vector2(-0.5, -1)
+position = Vector2(576, 100)
+direction = Vector2(0, 1)
 
 [node name="Tunnels" parent="." unique_id=1462772568 instance=ExtResource("4_dls5c")]
-position_a = Vector2(700, 570)
-position_b = Vector2(150, 100)
+position_a = Vector2(380, 330)
+position_b = Vector2(772, 330)
 direction_a = Vector2(-1, 0)
 direction_b = Vector2(0, 1)
 
 [node name="BounceWall" parent="." unique_id=827740893 instance=ExtResource("5_omfou")]
-position = Vector2(184.00003, 314)
-rotation = 4.712389
+position = Vector2(250, 480)
+rotation = 3.1415927
+scale = Vector2(5, 5)
+
+[node name="BounceWall2" parent="." unique_id=670283072 instance=ExtResource("5_omfou")]
+position = Vector2(902, 473.99997)
+rotation = 3.1415927
 scale = Vector2(5, 5)
 
 [node name="WallA" parent="." unique_id=1339007265 instance=ExtResource("6_56w76")]
-position = Vector2(261, 458)
-rotation = 3.1415927
-scale = Vector2(4, 4)
+position = Vector2(300, 180)
+scale = Vector2(2, 2)
+
+[node name="WallA2" parent="." unique_id=1419256060 instance=ExtResource("6_56w76")]
+position = Vector2(970, 163)
+scale = Vector2(2, 2)

@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dkvamf7vl16a"]
 
-[ext_resource type="Script" uid="uid://bwo1nislwggnu" path="res://flipper/core_flipper.gd" id="1_bruuw"]
-[ext_resource type="Script" uid="uid://vk5fxcw14lmg" path="res://flipper/draw_flipper.gd" id="1_k1x16"]
-[ext_resource type="Script" uid="uid://cbvf3l2p8utmm" path="res://flipper/flipper_collision.gd" id="2_1ehra"]
+[ext_resource type="Script" uid="uid://bwo1nislwggnu" path="res://src/flipper/core_flipper.gd" id="1_bruuw"]
+[ext_resource type="Script" uid="uid://vk5fxcw14lmg" path="res://src/flipper/draw_flipper.gd" id="1_k1x16"]
+[ext_resource type="Script" uid="uid://cbvf3l2p8utmm" path="res://src/flipper/flipper_collision.gd" id="2_1ehra"]
 
 [node name="Flipper" type="RigidBody2D" unique_id=704781322]
 freeze = true

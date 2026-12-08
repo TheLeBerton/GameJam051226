@@ -12,6 +12,9 @@ func _ready() -> void :
 func _bind_last_team(body: Node2D) -> void:
 	if ("team" in body):
 		last_team = body.team
+	
+	if ("points" in body):
+		ScoreManager.add_points(last_team, body.points)
 
 func teleport(pos: Vector2) -> void:
 	new_position = pos

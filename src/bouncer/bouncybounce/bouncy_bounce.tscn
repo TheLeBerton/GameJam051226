@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://c5bev8p07o7hx"]
 
+[ext_resource type="Script" uid="uid://c7020q85kval3" path="res://src/bouncer/bouncybounce/bouncy_bounce.gd" id="1_48j1o"]
 [ext_resource type="Script" uid="uid://jnopyu4rjm3j" path="res://src/bouncer/bouncybounce/draw_bouncy_bounce.gd" id="1_kixw6"]
 [ext_resource type="Texture2D" uid="uid://bprjv2tmram2t" path="res://assets/pixel_art_bouncy_bounce.png" id="1_u4p6r"]
 [ext_resource type="Script" uid="uid://c1nw0nxh0mb22" path="res://src/bouncer/bouncybounce/collision_bouncy_bounce.gd" id="2_qojc4"]
@@ -11,6 +12,7 @@ bounce = 1.0
 
 [node name="BouncyBounce" type="StaticBody2D" unique_id=1187240328]
 physics_material_override = SubResource("PhysicsMaterial_uvyak")
+script = ExtResource("1_48j1o")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=774821902]
 texture = ExtResource("1_u4p6r")

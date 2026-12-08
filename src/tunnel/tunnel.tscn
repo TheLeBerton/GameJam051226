@@ -11,6 +11,7 @@
 
 [node name="Tunnels" type="Node" unique_id=1462772568]
 script = ExtResource("1_1jyn5")
+points = null
 
 [node name="A" type="Area2D" parent="." unique_id=458118125 node_paths=PackedStringArray("other_collision")]
 script = ExtResource("1_r47mm")

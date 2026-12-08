@@ -17,6 +17,7 @@ func _eat_that_ball(body: Node2D) -> void:
 		return
 	if incoming == true:
 		return
+	ScoreManager.add_points(body.last_team, get_parent().points)
 	body.teleport(other_collision.global_position)
 	other_collision.incoming = true
 	get_tree().create_timer(cooldown).timeout.connect(_shoot_the_ball.bind(body))

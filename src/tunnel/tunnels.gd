@@ -1,6 +1,8 @@
 @tool
 extends Node
 
+@export var points := 30
+
 @export var position_a: Vector2:
 	set(value):
 		position_a = value

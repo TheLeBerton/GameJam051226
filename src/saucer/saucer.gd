@@ -3,6 +3,7 @@ extends Area2D
 @export var force := 2000.0
 @export var cooldown := 2.0
 @export var direction := Vector2.RIGHT
+@export var points := 40
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

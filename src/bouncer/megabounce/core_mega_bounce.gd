@@ -20,6 +20,7 @@ extends StaticBody2D
 	set(value):
 		trigger_margin = value
 		_update_shape()
+@export var points := 5
 
 func _update_shape() -> void:
 	$Sprite2D.queue_redraw()
@@ -33,11 +34,11 @@ var is_bounce_ready := true:
 			$Sprite2D.queue_redraw()
 
 func _ellipse_points(rx: float, ry: float) -> PackedVector2Array:
-	var points := PackedVector2Array()
+	var ellipse_points := PackedVector2Array()
 	for i in range(amount_point):
 		var angle := TAU * i / amount_point
-		points.append(Vector2(cos(angle) * rx, sin(angle) * ry))
-	return points
+		ellipse_points.append(Vector2(cos(angle) * rx, sin(angle) * ry))
+	return ellipse_points
 
 func _ready() -> void:
 	_update_shape()
@@ -61,5 +62,4 @@ func _bounce_that_ball(body: Node2D) -> void:
 	vel -= normal * vel.dot(normal)
 	body.linear_velocity = vel + normal * force
 	is_bounce_ready = false
-	ScoreManager.add_points(body.last_team, 10)
 	get_tree().create_timer(cooldown).timeout.connect(_set_is_bounce_ready)

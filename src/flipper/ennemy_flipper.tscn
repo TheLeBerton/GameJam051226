@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b7cj0n5oxggly" path="res://src/flipper/ai_flipper.gd" id="1_v1kxg"]
 [ext_resource type="PackedScene" uid="uid://dkvamf7vl16a" path="res://src/flipper/flipper.tscn" id="2_7ow40"]
-[ext_resource type="Script" uid="uid://dtjgf0sbfjubq" path="res://detection_component.gd" id="3_rhp7f"]
+[ext_resource type="Script" uid="uid://dtjgf0sbfjubq" path="res://src/flipper/detection_component.gd" id="3_rhp7f"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qo28a"]
 radius = 77.630005

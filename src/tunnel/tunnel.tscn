@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://byunab2lq0ev"]
 
-[ext_resource type="Script" uid="uid://dvi2o30frx74g" path="res://tunnel/tunnels.gd" id="1_1jyn5"]
-[ext_resource type="Script" uid="uid://bfrd7bm0se73d" path="res://tunnel/draw_tunnel.gd" id="1_i2sse"]
-[ext_resource type="Script" uid="uid://bcyf7xylae876" path="res://tunnel/a.gd" id="1_r47mm"]
-[ext_resource type="Script" uid="uid://0hfyaot6x1nb" path="res://tunnel/collision.gd" id="2_66sbi"]
+[ext_resource type="Script" uid="uid://dvi2o30frx74g" path="res://src/tunnel/tunnels.gd" id="1_1jyn5"]
+[ext_resource type="Script" uid="uid://bfrd7bm0se73d" path="res://src/tunnel/draw_tunnel.gd" id="1_i2sse"]
+[ext_resource type="Script" uid="uid://bcyf7xylae876" path="res://src/tunnel/a.gd" id="1_r47mm"]
+[ext_resource type="Script" uid="uid://0hfyaot6x1nb" path="res://src/tunnel/collision.gd" id="2_66sbi"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_r47mm"]
 

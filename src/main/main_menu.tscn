@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dl7cp1bba3anw"]
 
-[ext_resource type="Script" uid="uid://8gbloj2qk3gc" path="res://main_menu.gd" id="1_06t4h"]
+[ext_resource type="Script" uid="uid://8gbloj2qk3gc" path="res://src/main/main_menu.gd" id="1_06t4h"]
 
 [sub_resource type="FontVariation" id="FontVariation_1uo4t"]
 

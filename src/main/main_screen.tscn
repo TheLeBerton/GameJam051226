@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://vkgjhgqea6gg"]
+
+[ext_resource type="Script" uid="uid://b2qrfkec1svoo" path="res://src/main/main_screen.gd" id="1_gx80m"]
+[ext_resource type="PackedScene" uid="uid://874vjaykcf2n" path="res://src/playfield/playfield.tscn" id="2_vj57n"]
+[ext_resource type="PackedScene" uid="uid://cywv8ifjyd4wa" path="res://src/flipper/player_flipper.tscn" id="3_76t5m"]
+[ext_resource type="PackedScene" uid="uid://dwivlcl01822e" path="res://src/flipper/ennemy_flipper.tscn" id="4_lx2fe"]
+[ext_resource type="PackedScene" uid="uid://vaks20upd75u" path="res://src/ball/ball.tscn" id="5_lvuu3"]
+[ext_resource type="PackedScene" uid="uid://dp7sv8fi5hf3k" path="res://src/obstacles/obstacles.tscn" id="6_rstpf"]
+
+[node name="MainScreen" type="Node" unique_id=1504401650]
+script = ExtResource("1_gx80m")
+
+[node name="Canvas" type="CanvasLayer" parent="." unique_id=932391952]
+layer = -1
+
+[node name="Playfield" parent="Canvas" unique_id=1181016137 instance=ExtResource("2_vj57n")]
+
+[node name="PlayerFlipper" parent="Canvas" unique_id=730178459 instance=ExtResource("3_76t5m")]
+
+[node name="EnnemyFlipper" parent="Canvas" unique_id=585256097 instance=ExtResource("4_lx2fe")]
+
+[node name="Ball" parent="Canvas" unique_id=215308065 instance=ExtResource("5_lvuu3")]
+position = Vector2(38, 288)
+
+[node name="Obstacles" parent="Canvas" unique_id=713097956 instance=ExtResource("6_rstpf")]

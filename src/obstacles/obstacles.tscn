@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://c5bev8p07o7hx" path="res://src/bouncer/bouncybounce/bouncy_bounce.tscn" id="1_tmpxr"]
 [ext_resource type="PackedScene" uid="uid://cry4glbkxpd77" path="res://src/bouncer/megabounce/mega_bounce.tscn" id="2_omfou"]
 [ext_resource type="PackedScene" uid="uid://dnnajc275leqs" path="res://src/saucer/saucer.tscn" id="3_56w76"]
-[ext_resource type="PackedScene" uid="uid://byunab2lq0ev" path="res://tunnel/tunnel.tscn" id="4_dls5c"]
+[ext_resource type="PackedScene" uid="uid://byunab2lq0ev" path="res://src/tunnel/tunnel.tscn" id="4_dls5c"]
 
 [node name="Obstacles" type="Node2D" unique_id=713097956]
 

@@ -1,10 +1,9 @@
 [gd_scene format=3 uid="uid://brnf2s6m5wuwm"]
 
-[ext_resource type="Script" uid="uid://cw7utxmfe50q4" path="res://corner/corner.gd" id="1_u2gga"]
+[ext_resource type="Script" uid="uid://cw7utxmfe50q4" path="res://src/corner/corner.gd" id="1_u2gga"]
 
 [node name="Corner" type="StaticBody2D" unique_id=70191222]
 script = ExtResource("1_u2gga")
-size_ratio = null
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=975789843]
 polygon = PackedVector2Array(0, 0, 200, 0, 0, 200)

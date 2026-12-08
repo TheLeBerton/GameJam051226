@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://c5bev8p07o7hx"]
 
-[ext_resource type="Script" uid="uid://jnopyu4rjm3j" path="res://bouncer/bouncybounce/draw_bouncy_bounce.gd" id="1_kixw6"]
+[ext_resource type="Script" uid="uid://jnopyu4rjm3j" path="res://src/bouncer/bouncybounce/draw_bouncy_bounce.gd" id="1_kixw6"]
 [ext_resource type="Texture2D" uid="uid://bprjv2tmram2t" path="res://assets/pixel_art_bouncy_bounce.png" id="1_u4p6r"]
-[ext_resource type="Script" uid="uid://c1nw0nxh0mb22" path="res://bouncer/bouncybounce/collision_bouncy_bounce.gd" id="2_qojc4"]
+[ext_resource type="Script" uid="uid://c1nw0nxh0mb22" path="res://src/bouncer/bouncybounce/collision_bouncy_bounce.gd" id="2_qojc4"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_uvyak"]
 bounce = 1.0

@@ -1,4 +1,6 @@
 extends Node
+class_name CoreEnemy
+
 
 @export var detection_component : DetectionComponent 
 

@@ -1,6 +1,6 @@
 extends Control
 
-var main_scene : PackedScene = preload("res://main_screen.tscn")
+var main_scene : PackedScene = preload("res://src/main/main_screen.tscn")
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	var start_button : Button = $StartButton

@@ -1,5 +1,5 @@
 extends Node
-
+class_name CorePlayer
 
 @export var flipper_left : RigidBody2D
 @export var flipper_right : RigidBody2D

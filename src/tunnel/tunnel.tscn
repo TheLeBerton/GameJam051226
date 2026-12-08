@@ -12,6 +12,8 @@
 
 [node name="Tunnels" type="Node" unique_id=1462772568]
 script = ExtResource("1_1jyn5")
+direction_a = null
+direction_b = null
 
 [node name="A" type="Area2D" parent="." unique_id=458118125 node_paths=PackedStringArray("other_collision")]
 script = ExtResource("1_r47mm")
@@ -32,6 +34,7 @@ script = ExtResource("1_r47mm")
 other_collision = NodePath("../A")
 
 [node name="Sprite" type="Sprite2D" parent="B" unique_id=1953989205]
+scale = Vector2(0.21875, 0.21875)
 texture = ExtResource("3_lw1tf")
 script = ExtResource("1_i2sse")
 

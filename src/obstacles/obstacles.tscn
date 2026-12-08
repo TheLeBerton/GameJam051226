@@ -8,13 +8,13 @@
 [node name="Obstacles" type="Node2D" unique_id=713097956]
 
 [node name="BouncyBounce" parent="." unique_id=1187240328 instance=ExtResource("1_tmpxr")]
-position = Vector2(399, 191)
+position = Vector2(630, 285)
 
 [node name="BouncyBounce2" parent="." unique_id=812563740 instance=ExtResource("1_tmpxr")]
-position = Vector2(632, 542)
+position = Vector2(847, 389)
 
 [node name="BouncyBounce3" parent="." unique_id=2069128499 instance=ExtResource("1_tmpxr")]
-position = Vector2(766, 280)
+position = Vector2(844, 179)
 
 [node name="MegaBounce" parent="." unique_id=2138496116 instance=ExtResource("2_omfou")]
 position = Vector2(575, 648)
@@ -22,8 +22,9 @@ major = 390
 minor = 30
 
 [node name="Saucer" parent="." unique_id=1616136814 instance=ExtResource("3_56w76")]
-position = Vector2(81, 210)
+position = Vector2(433, 418)
+direction = Vector2(-0.5, -1)
 
 [node name="Tunnels" parent="." unique_id=1462772568 instance=ExtResource("4_dls5c")]
-position_a = Vector2(200, 210)
-position_b = Vector2(830, 500)
+position_a = Vector2(500, 210)
+position_b = Vector2(150, 100)

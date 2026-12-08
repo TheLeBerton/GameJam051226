@@ -10,7 +10,10 @@ extends Sprite2D
 		color = value
 		queue_redraw()
 
-# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	_update_scale()
 
-func _draw() -> void:
-	draw_circle(Vector2.ZERO, radius, color)
+func _update_scale() -> void:
+	if texture == null:
+		return
+	scale = Vector2.ONE * (radius * 2.0 / texture.get_width())

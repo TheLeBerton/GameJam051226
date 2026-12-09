@@ -12,7 +12,7 @@ func add_points(who: String, amount: int) -> void:
 	if who == "":
 		return
 	scores[who] += amount
-	print("[SCORE] ", who, " +", amount, " -> ", scores[who])
+	#print("[SCORE] ", who, " +", amount, " -> ", scores[who])
 	score_changed.emit(who, scores[who])
 	if scores[who] >= winning_score:
 		game_over.emit(who)

@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://vaks20upd75u" path="res://src/ball/ball.tscn" id="5_lvuu3"]
 [ext_resource type="PackedScene" uid="uid://dp7sv8fi5hf3k" path="res://src/obstacles/obstacles.tscn" id="6_rstpf"]
 [ext_resource type="Script" uid="uid://drg6j1b3x745a" path="res://src/main/in_game_ui.gd" id="7_vj57n"]
+[ext_resource type="Script" uid="uid://bpq6h7d37ea5g" path="res://src/main/game_finished_control.gd" id="8_76t5m"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vj57n"]
 content_margin_left = 4.0
@@ -96,39 +97,46 @@ fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="WinnerLabel" type="RichTextLabel" parent="Control" unique_id=1706559936]
+[node name="GameFinishedControl" type="Control" parent="." unique_id=1336032419]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("8_76t5m")
+
+[node name="WinnerLabel" type="RichTextLabel" parent="GameFinishedControl" unique_id=1706559936]
 layout_mode = 0
-offset_left = 238.4
-offset_top = 2.600006
-offset_right = 814.4
-offset_bottom = 129.6
+offset_left = 296.0
+offset_top = 35.000008
+offset_right = 872.0
+offset_bottom = 162.0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/normal_font_size = 80
 text = "Winner Player"
 
-[node name="NextLevelButton" type="Button" parent="Control" unique_id=1425702406]
+[node name="NextLevelButton" type="Button" parent="GameFinishedControl" unique_id=1425702406]
 layout_mode = 0
-offset_left = 332.4
-offset_top = 157.6
-offset_right = 703.4
-offset_bottom = 260.6
+offset_left = 390.0
+offset_top = 190.0
+offset_right = 761.0
+offset_bottom = 293.0
 theme_override_styles/normal = SubResource("StyleBoxFlat_vj57n")
 text = "Next Level"
 
-[node name="RestartButton" type="Button" parent="Control" unique_id=308120406]
+[node name="RestartButton" type="Button" parent="GameFinishedControl" unique_id=308120406]
 layout_mode = 0
-offset_left = 332.4
-offset_top = 157.6
-offset_right = 703.4
-offset_bottom = 260.6
+offset_left = 390.0
+offset_top = 190.0
+offset_right = 761.0
+offset_bottom = 293.0
 theme_override_styles/normal = SubResource("StyleBoxFlat_76t5m")
 text = "Restart"
 
-[node name="HomeButton" type="Button" parent="Control" unique_id=1223762494]
+[node name="HomeButton" type="Button" parent="GameFinishedControl" unique_id=1223762494]
 layout_mode = 0
-offset_left = 332.4
-offset_top = 301.6
-offset_right = 703.4
-offset_bottom = 404.6
+offset_left = 390.0
+offset_top = 334.0
+offset_right = 761.0
+offset_bottom = 437.0
 theme_override_styles/normal = SubResource("StyleBoxFlat_lx2fe")
 text = "Home"

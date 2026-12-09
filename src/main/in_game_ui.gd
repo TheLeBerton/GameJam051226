@@ -8,7 +8,6 @@ func _ready() -> void:
 	player_score.text = "0"
 	enemy_score.text = "0"
 	ScoreManager.score_changed.connect(_update_player_score)
-	process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 
 
 func _update_player_score(who : String, new_points : int) -> void :

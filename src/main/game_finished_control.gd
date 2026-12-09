@@ -1,7 +1,7 @@
 extends Control
 
 
-@onready var _winner_label: RichTextLabel = $WinnerLabel
+@onready var _winner_label: Label = $WinnerLabel
 @onready var _next_level_button: Button = $NextLevelButton
 @onready var _restart_button: Button = $RestartButton
 @onready var _home_button: Button = $HomeButton
@@ -13,7 +13,6 @@ signal home_requested
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 	ScoreManager.connect("game_over", _game_finished)
-	_winner_label.clear()
 	_winner_label.hide()
 	_next_level_button.hide()
 	_next_level_button.connect("button_down", next_level_requested.emit)

@@ -107,15 +107,17 @@ offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("8_76t5m")
 
-[node name="WinnerLabel" type="RichTextLabel" parent="GameFinishedControl" unique_id=1706559936]
+[node name="WinnerLabel" type="Label" parent="GameFinishedControl" unique_id=1981130244]
 layout_mode = 0
-offset_left = 296.0
-offset_top = 35.000008
-offset_right = 872.0
-offset_bottom = 162.0
-theme_override_colors/default_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/normal_font_size = 80
-text = "Winner Player"
+offset_left = 181.0
+offset_top = 45.0
+offset_right = 985.0
+offset_bottom = 172.0
+theme_override_fonts/font = ExtResource("9_lx2fe")
+theme_override_font_sizes/font_size = 70
+text = "Winner"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="NextLevelButton" type="Button" parent="GameFinishedControl" unique_id=1425702406]
 layout_mode = 0

@@ -108,6 +108,7 @@ offset_bottom = 40.0
 script = ExtResource("8_76t5m")
 
 [node name="WinnerLabel" type="Label" parent="GameFinishedControl" unique_id=1981130244]
+visible = false
 layout_mode = 0
 offset_left = 181.0
 offset_top = 45.0
@@ -120,6 +121,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="NextLevelButton" type="Button" parent="GameFinishedControl" unique_id=1425702406]
+visible = false
 layout_mode = 0
 offset_left = 390.0
 offset_top = 190.0
@@ -135,6 +137,7 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_76t5m")
 text = "Next Level"
 
 [node name="RestartButton" type="Button" parent="GameFinishedControl" unique_id=308120406]
+visible = false
 layout_mode = 0
 offset_left = 390.0
 offset_top = 190.0
@@ -150,6 +153,7 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_76t5m")
 text = "Restart"
 
 [node name="HomeButton" type="Button" parent="GameFinishedControl" unique_id=1223762494]
+visible = false
 layout_mode = 0
 offset_left = 390.0
 offset_top = 334.0

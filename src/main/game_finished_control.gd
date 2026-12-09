@@ -13,12 +13,8 @@ signal home_requested
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 	ScoreManager.connect("game_over", _game_finished)
-	_winner_label.hide()
-	_next_level_button.hide()
 	_next_level_button.connect("button_down", next_level_requested.emit)
-	_restart_button.hide()
 	_restart_button.connect("button_down", restart_requested.emit)
-	_home_button.hide()
 	_home_button.connect("button_down", home_requested.emit)
 
 func _game_finished(winner: String) -> void:

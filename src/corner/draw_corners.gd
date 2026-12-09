@@ -15,6 +15,7 @@ func _ready() -> void:
 		var corner := corner_scene.instantiate()
 		corner.position = pos[0]
 		corner.rotation = pos[1]
+		corner.add_to_group("corners")
 		self.add_child(corner)
 		
 

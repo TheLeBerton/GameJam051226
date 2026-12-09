@@ -16,7 +16,7 @@ layer = -1
 
 [node name="Playfield" parent="Canvas" unique_id=1181016137 instance=ExtResource("2_vj57n")]
 
-[node name="PlayerFlipper" parent="Canvas" unique_id=730178459 instance=ExtResource("3_76t5m")]
+[node name="PlayerFlipper" parent="Canvas/Playfield" unique_id=730178459 instance=ExtResource("3_76t5m")]
 
 [node name="EnemyFlipper" parent="Canvas" unique_id=585256097 instance=ExtResource("4_lx2fe")]
 

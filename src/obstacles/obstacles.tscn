@@ -28,9 +28,8 @@ minor = 30
 position = Vector2(576, 100)
 
 [node name="Tunnels" parent="." unique_id=1462772568 instance=ExtResource("4_dls5c")]
-position_a = Vector2(380, 330)
+position_a = Vector2(381, 350)
 position_b = Vector2(772, 330)
-direction_a = Vector2(-1, 0)
 direction_b = Vector2(-0.3, -1)
 
 [node name="BounceWall" parent="." unique_id=827740893 instance=ExtResource("5_omfou")]

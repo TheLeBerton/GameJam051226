@@ -14,10 +14,13 @@ func _screen_size() -> Vector2:
 func _ready() -> void:
 	_rebuild()
 
-func _points() -> PackedVector2Array:
+# Longueur d'un côté de l'angle droit du triangle (en pixels)
+func get_leg_length() -> float:
 	var size = _screen_size()
-	var maxsize = size.x if size.x < size.y else size.y
-	maxsize *= size_ratio
+	return minf(size.x, size.y) * size_ratio
+
+func _points() -> PackedVector2Array:
+	var maxsize = get_leg_length()
 	return [Vector2.ZERO, Vector2(maxsize, 0), Vector2(0, maxsize)]
 	
 func _rebuild():

@@ -8,42 +8,45 @@
 [ext_resource type="PackedScene" uid="uid://dp7sv8fi5hf3k" path="res://src/obstacles/obstacles.tscn" id="6_rstpf"]
 [ext_resource type="Script" uid="uid://drg6j1b3x745a" path="res://src/main/in_game_ui.gd" id="7_vj57n"]
 [ext_resource type="Script" uid="uid://bpq6h7d37ea5g" path="res://src/main/game_finished_control.gd" id="8_76t5m"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vj57n"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.8627451, 0.19607843, 0.72156864, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
+[ext_resource type="FontFile" uid="uid://gjwe0otrksrb" path="res://assets/fonts/Oi-Regular.ttf" id="9_lx2fe"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_76t5m"]
 content_margin_left = 4.0
 content_margin_top = 4.0
 content_margin_right = 4.0
 content_margin_bottom = 4.0
-bg_color = Color(0.03670652, 0.09320337, 0.22181416, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
+bg_color = Color(0.050980393, 0.23137255, 0.4, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 25
+border_color = Color(0.07450981, 0.32941177, 0.5647059, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
 corner_detail = 5
+shadow_size = 5
+shadow_offset = Vector2(5, 5)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lx2fe"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lvuu3"]
 content_margin_left = 4.0
 content_margin_top = 4.0
 content_margin_right = 4.0
 content_margin_bottom = 4.0
-bg_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
+bg_color = Color(0.21960784, 0.57254905, 0.8980392, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 25
+border_color = Color(0.07450981, 0.32941177, 0.5647059, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
 corner_detail = 5
+shadow_size = 5
+shadow_offset = Vector2(5, 5)
 
 [node name="MainScreen" type="Node" unique_id=1504401650]
 script = ExtResource("1_gx80m")
@@ -120,7 +123,13 @@ offset_left = 390.0
 offset_top = 190.0
 offset_right = 761.0
 offset_bottom = 293.0
-theme_override_styles/normal = SubResource("StyleBoxFlat_vj57n")
+theme_override_fonts/font = ExtResource("9_lx2fe")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_76t5m")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_76t5m")
+theme_override_styles/hover = SubResource("StyleBoxFlat_lvuu3")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_76t5m")
+theme_override_styles/focus = SubResource("StyleBoxFlat_76t5m")
 text = "Next Level"
 
 [node name="RestartButton" type="Button" parent="GameFinishedControl" unique_id=308120406]
@@ -129,7 +138,13 @@ offset_left = 390.0
 offset_top = 190.0
 offset_right = 761.0
 offset_bottom = 293.0
+theme_override_fonts/font = ExtResource("9_lx2fe")
+theme_override_font_sizes/font_size = 50
 theme_override_styles/normal = SubResource("StyleBoxFlat_76t5m")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_76t5m")
+theme_override_styles/hover = SubResource("StyleBoxFlat_lvuu3")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_76t5m")
+theme_override_styles/focus = SubResource("StyleBoxFlat_76t5m")
 text = "Restart"
 
 [node name="HomeButton" type="Button" parent="GameFinishedControl" unique_id=1223762494]
@@ -138,5 +153,11 @@ offset_left = 390.0
 offset_top = 334.0
 offset_right = 761.0
 offset_bottom = 437.0
-theme_override_styles/normal = SubResource("StyleBoxFlat_lx2fe")
+theme_override_fonts/font = ExtResource("9_lx2fe")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_76t5m")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_76t5m")
+theme_override_styles/hover = SubResource("StyleBoxFlat_lvuu3")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_76t5m")
+theme_override_styles/focus = SubResource("StyleBoxFlat_76t5m")
 text = "Home"

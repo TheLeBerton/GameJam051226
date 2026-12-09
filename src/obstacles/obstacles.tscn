@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://byunab2lq0ev" path="res://src/tunnel/tunnel.tscn" id="4_dls5c"]
 [ext_resource type="PackedScene" uid="uid://bheswi5t46gd3" path="res://src/bouncer/bounce_wall/bounce_wall.tscn" id="5_omfou"]
 [ext_resource type="PackedScene" uid="uid://bmmialelbp3us" path="res://src/walls/wall_a/wall_a.tscn" id="6_56w76"]
-[ext_resource type="PackedScene" uid="uid://cs18esdeuk866" path="res://src/slingshot/slingshot.tscn" id="7_dls5c"]
 
 [node name="Obstacles" type="Node2D" unique_id=713097956]
 
@@ -33,12 +32,12 @@ position_b = Vector2(772, 330)
 direction_b = Vector2(-0.3, -1)
 
 [node name="BounceWall" parent="." unique_id=827740893 instance=ExtResource("5_omfou")]
-position = Vector2(250, 480)
+position = Vector2(247, 477)
 rotation = 3.1415927
 scale = Vector2(5, 5)
 
 [node name="BounceWall2" parent="." unique_id=670283072 instance=ExtResource("5_omfou")]
-position = Vector2(902, 473.99997)
+position = Vector2(913.00006, 466.00003)
 rotation = 3.1415927
 scale = Vector2(5, 5)
 
@@ -51,6 +50,3 @@ scale = Vector2(2, 2)
 position = Vector2(970, 163)
 rotation = -0.17453292
 scale = Vector2(2, 2)
-
-[node name="Slingshot" parent="." unique_id=1380338568 instance=ExtResource("7_dls5c")]
-position = Vector2(251, 480)

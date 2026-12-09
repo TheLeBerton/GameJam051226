@@ -1,0 +1,55 @@
+Je fais l'analyse avant de te proposer une solution.
+
+Ce qui se passe aujourd'hui
+La taille est calculée dans core_flipper.gd:25 : length = _screen_size().y * length_ratio. Le dessin (draw_flipper.gd) et la collision (flipper_collision.gd) utilisent tous les deux get_point(), donc la longueur suit bien l'écran.
+La position est écrite en dur, en pixels, dans les scènes, pour un écran de 1152×648 :
+player_flipper.tscn : (4, 199) et (5, 449)
+ennemy_flipper.tscn : (1147, 194) et (1147, 453), plus la zone de détection Area2D en (1081, 321), dont la capsule a une taille fixe.
+
+Si la taille de l'écran change, la longueur s'adapte mais pas les points d'ancrage. Les flippers ennemis ne sont plus collés au bord droit, et l'écart entre les deux flippers d'une paire n'est plus le bon.
+
+Solution proposée : une position relative à l'écran
+
+On applique à la position la même idée que length_ratio. Chaque flipper reçoit un position_ratio (une fraction de l'écran entre 0 et 1) et calcule lui-même sa position. Ajout dans core_flipper.gd :
+
+@export var position_ratio := Vector2(0.0, 0.3) :
+	set(v):
+		position_ratio = v
+		_apply_layout()
+
+func _ready() -> void:
+	_apply_layout()
+	if not Engine.is_editor_hint():
+		get_viewport().size_changed.connect(_apply_layout)
+
+func _apply_layout() -> void:
+	if not is_inside_tree():
+		return
+	position = _screen_size() * position_ratio
+	if has_node("CollisionShape2D"):
+		$CollisionShape2D.polygon = get_point()
+	if has_node("Sprite2D"):
+		$Sprite2D.queue_redraw()
+
+Puis, dans les scènes, on remplace les position en dur par ces valeurs, qui correspondent à tes positions actuelles mais rendues symétriques :
+
+Flipper	position_ratio
+Joueur gauche (haut)	(0.004, 0.30)
+Joueur droit (bas)	(0.004, 0.70)
+Ennemi 1 (haut)	(0.996, 0.30)
+Ennemi 2 (bas)	(0.996, 0.70)
+
+Pourquoi ça marche avec le code existant :
+
+Le _ready() des enfants s'exécute avant les @onready du parent. Les valeurs mises en cache dans ai_flipper.gd:10-13 (global_position, rotation) seront donc déjà les bonnes.
+Le script est en @tool, donc tu vois le résultat directement dans l'éditeur.
+Inconvénient : déplacer un flipper à la souris dans l'éditeur ne sert plus à rien, parce que sa position est recalculée à partir du ratio. Il faut régler position_ratio dans l'inspecteur.
+_apply_layout met aussi à jour la collision et le dessin. Ça corrige un petit défaut existant : aujourd'hui, les setters appellent queue_redraw() sur le RigidBody2D, qui ne dessine rien. C'est le Sprite2D qui dessine.
+
+À faire en même temps : l'Area2D de détection de l'ennemi doit suivre la même logique, sinon l'IA réagira au mauvais endroit. Le plus simple : la positionner par ratio et dimensionner sa capsule à partir de length_ratio.
+
+Variante plus robuste (optionnelle) : au lieu de régler deux ratios par paire, le script parent (control_flippers.gd / ai_flipper.gd) calcule les deux positions à partir d'un seul gap_ratio : y = 0.5·h ± (length + gap/2). L'écart entre les deux flippers est alors toujours correct, même si tu changes length_ratio.
+
+À vérifier aussi : ton projet est en stretch/mode="canvas_items" avec l'aspect par défaut (keep). À l'exécution, Godot redimensionne déjà tout à partir de 1152×648, et get_visible_rect() renvoie toujours cette taille. Le décalage se voit surtout quand la résolution de base change (dans l'éditeur ou dans les paramètres du projet), ou si tu passes l'aspect en expand. La solution par ratios fonctionne dans tous les cas.
+
+Veux-tu que j'applique la solution par position_ratio (flippers et zone de détection de l'ennemi) ?

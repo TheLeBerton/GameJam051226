@@ -12,8 +12,6 @@
 
 [node name="Tunnels" type="Node" unique_id=1462772568]
 script = ExtResource("1_1jyn5")
-direction_a = null
-direction_b = null
 
 [node name="A" type="Area2D" parent="." unique_id=458118125 node_paths=PackedStringArray("other_collision")]
 script = ExtResource("1_r47mm")
@@ -29,7 +27,7 @@ shape = SubResource("CircleShape2D_r47mm")
 script = ExtResource("2_66sbi")
 
 [node name="B" type="Area2D" parent="." unique_id=1642482689 node_paths=PackedStringArray("other_collision")]
-position = Vector2(71, 0)
+position = Vector2(99, 63)
 script = ExtResource("1_r47mm")
 other_collision = NodePath("../A")
 

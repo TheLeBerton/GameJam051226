@@ -29,6 +29,9 @@ bend_depth = 0.0
 max_bend_depth = 10.0
 
 [node name="Slingshot3" parent="." unique_id=775543646 instance=ExtResource("3_ujva7")]
+position = Vector2(0, 0.2)
+rotation = 3.1415927
 size = Vector2(8, 0.5)
+force = 750.0
 bend_depth = 0.0
 max_bend_depth = 5.0

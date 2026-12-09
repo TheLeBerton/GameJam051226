@@ -32,7 +32,7 @@ position_b = Vector2(772, 330)
 direction_b = Vector2(-0.3, -1)
 
 [node name="BounceWall" parent="." unique_id=827740893 instance=ExtResource("5_omfou")]
-position = Vector2(247, 477)
+position = Vector2(226, 465)
 rotation = 3.1415927
 scale = Vector2(5, 5)
 

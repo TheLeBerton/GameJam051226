@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b662yfv0cmh2n" path="res://src/bouncer/bounce_wall/draw_bounce_wall.gd" id="1_4bxp2"]
 [ext_resource type="Script" uid="uid://bom1e2t2qgacq" path="res://src/bouncer/bounce_wall/bounce_wall.gd" id="1_uh3ve"]
+[ext_resource type="PackedScene" uid="uid://cs18esdeuk866" path="res://src/slingshot/slingshot.tscn" id="3_ujva7"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_4bxp2"]
 
@@ -12,3 +13,22 @@ script = ExtResource("1_uh3ve")
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1318087688]
 polygon = PackedVector2Array(0, -17, -25, 0, -23, 3, -21, 5, -15, 5, -4, 0, 4, 0, 15, 5, 21, 5, 23, 3, 25, 0)
 script = ExtResource("1_4bxp2")
+
+[node name="Slingshot" parent="." unique_id=1380338568 instance=ExtResource("3_ujva7")]
+position = Vector2(-12.000001, -9.000001)
+rotation = -0.60039324
+size = Vector2(28, 1)
+bend_depth = 0.0
+max_bend_depth = 10.0
+
+[node name="Slingshot2" parent="." unique_id=114310071 instance=ExtResource("3_ujva7")]
+position = Vector2(12, -9)
+rotation = 0.60039324
+size = Vector2(28, 1)
+bend_depth = 0.0
+max_bend_depth = 10.0
+
+[node name="Slingshot3" parent="." unique_id=775543646 instance=ExtResource("3_ujva7")]
+size = Vector2(8, 0.5)
+bend_depth = 0.0
+max_bend_depth = 5.0

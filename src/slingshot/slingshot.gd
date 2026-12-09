@@ -5,18 +5,23 @@ extends Area2D
 	set(value):
 		color = value
 		_update_shape()
-
 @export var size : Vector2 = Vector2(100, 5):
 	set(value):
 		size = value
 		_update_shape()
-
 @export var force : float = 1500.0
 @export var cooldown : float = 0.3
+@export var bend_depth : float = 0.0:
+	set(value):
+		bend_depth = value
+		if _sprite == null:
+			return
+		_sprite.queue_redraw()
+@export var max_bend_depth : float = 20.0
+@export var bend_x : float = 0.0
 
 @onready var _sprite : Sprite2D = $Sprite
 @onready var _collision : CollisionShape2D = $Collision
-var _is_bounce_ready : bool = true
 
 func _ready() -> void:
 	_update_shape()
@@ -33,14 +38,14 @@ func _update_collision() -> void:
 	shape.size = size
 	_collision.shape = shape
 
-func _set_is_bounce_ready() -> void:
-	_is_bounce_ready = true
+var _tween : Tween
 
-# copie-colle du code que dans core_mega_bounce.gd
+# copie-colle et modifie du code que dans core_mega_bounce.gd
 func _bounce_that_ball(body: Node2D) -> void:
-	if not _is_bounce_ready or not (body is Ball):
+	print("IN HERE")
+	if not (body is Ball):
 		return
-	
+
 	var normal := Vector2.UP.rotated(global_rotation)
 	var vel : Vector2 = body.linear_velocity
 	if vel.dot(normal) > 0.0:
@@ -48,5 +53,8 @@ func _bounce_that_ball(body: Node2D) -> void:
 	
 	vel -= normal * vel.dot(normal)
 	body.linear_velocity = vel + normal * force
-	_is_bounce_ready = false
-	get_tree().create_timer(cooldown).timeout.connect(_set_is_bounce_ready)
+	if _tween != null:
+		_tween.kill()
+	_tween = create_tween()
+	bend_depth = max_bend_depth
+	_tween.tween_property(self, "bend_depth", 0.0, 0.8).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)

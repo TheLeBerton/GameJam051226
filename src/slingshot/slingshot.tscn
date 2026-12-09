@@ -4,11 +4,12 @@
 [ext_resource type="Script" uid="uid://cp4sqgufmj5nm" path="res://src/slingshot/sprite.gd" id="2_oi5fo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oi5fo"]
-size = Vector2(1000, 50)
+size = Vector2(100, 5)
 
 [node name="Slingshot" type="Area2D" unique_id=1380338568]
 script = ExtResource("1_ijcun")
-size = Vector2(1000, 50)
+bend_depth = 0
+max_bend_depth = null
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1655589879]
 script = ExtResource("2_oi5fo")

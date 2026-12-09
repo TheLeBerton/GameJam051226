@@ -3,7 +3,6 @@ extends Node
 @export var winning_score: int = 100
 
 var scores := {"player": 0, "ai": 0}
-var game_finished := false
 
 signal score_changed(who: String, new_score: int)
 signal game_over(winner: String)

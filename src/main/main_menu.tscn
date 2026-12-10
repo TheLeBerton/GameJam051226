@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://dl7cp1bba3anw"]
 
 [ext_resource type="Script" uid="uid://8gbloj2qk3gc" path="res://src/main/main_menu.gd" id="1_06t4h"]
-
-[sub_resource type="FontVariation" id="FontVariation_1uo4t"]
+[ext_resource type="FontFile" uid="uid://gjwe0otrksrb" path="res://assets/fonts/Oi-Regular.ttf" id="2_cfyvu"]
+[ext_resource type="StyleBox" uid="uid://bfltphl3sfeie" path="res://themes/button_style.tres" id="3_gj6jv"]
+[ext_resource type="StyleBox" uid="uid://2od4bd4md2km" path="res://themes/button_style_hover.tres" id="4_clu5x"]
 
 [node name="MainMenu" type="Control" unique_id=672391288]
 layout_mode = 3
@@ -22,30 +23,30 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.8744171, 0.96824175, 0.5118585, 1)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1710586389]
-custom_minimum_size = Vector2(50, 50)
-custom_maximum_size = Vector2(250, 500)
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.236
-anchor_right = 0.5
-anchor_bottom = 0.236
-offset_left = -91.0
-offset_top = -28.5
-offset_right = 159.0
-offset_bottom = 271.5
-grow_horizontal = 2
-grow_vertical = 2
-alignment = 1
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1737666198]
+layout_mode = 0
+offset_top = 76.5
+offset_right = 1138.0
+offset_bottom = 571.5
+size_flags_horizontal = 3
 
-[node name="GameTitle" type="RichTextLabel" parent="VBoxContainer" unique_id=1201571935]
-custom_minimum_size = Vector2(10, 10)
-custom_maximum_size = Vector2(250, 250)
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer" unique_id=345021929]
+custom_minimum_size = Vector2(400, 0)
+custom_maximum_size = Vector2(-1, 150)
 layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="GameTitle" type="RichTextLabel" parent="VBoxContainer/CenterContainer" unique_id=1201571935]
+custom_maximum_size = Vector2(400, 300)
+layout_mode = 2
+size_flags_horizontal = 4
 theme_override_colors/default_color = Color(0.00032895684, 2.1562482e-08, 0.00033070904, 1)
-theme_override_fonts/normal_font = SubResource("FontVariation_1uo4t")
-theme_override_font_sizes/normal_font_size = 20
+theme_override_fonts/normal_font = ExtResource("2_cfyvu")
+theme_override_fonts/bold_font = ExtResource("2_cfyvu")
+theme_override_fonts/bold_italics_font = ExtResource("2_cfyvu")
+theme_override_fonts/italics_font = ExtResource("2_cfyvu")
+theme_override_fonts/mono_font = ExtResource("2_cfyvu")
+theme_override_font_sizes/normal_font_size = 50
 theme_override_font_sizes/bold_font_size = 16
 text = "Looks like a flipper"
 fit_content = true
@@ -53,10 +54,52 @@ scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="StartButton" type="Button" parent="VBoxContainer" unique_id=233960197]
+[node name="MarginBetweenTitleAndButtons" type="MarginContainer" parent="VBoxContainer" unique_id=1706941575]
+custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
-text = "Start Game"
 
-[node name="SettingsButton" type="Button" parent="VBoxContainer" unique_id=878619486]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=1691231088]
+custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="StartButton" type="Button" parent="VBoxContainer/VBoxContainer" unique_id=233960197]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_cfyvu")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = ExtResource("3_gj6jv")
+theme_override_styles/pressed = ExtResource("4_clu5x")
+theme_override_styles/hover = ExtResource("4_clu5x")
+theme_override_styles/disabled = ExtResource("4_clu5x")
+theme_override_styles/focus = ExtResource("4_clu5x")
+text = "Start"
+
+[node name="MarginBetweenButton" type="MarginContainer" parent="VBoxContainer/VBoxContainer" unique_id=487129176]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="SettingsButton" type="Button" parent="VBoxContainer/VBoxContainer" unique_id=878619486]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_cfyvu")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = ExtResource("3_gj6jv")
+theme_override_styles/pressed = ExtResource("3_gj6jv")
+theme_override_styles/hover = ExtResource("4_clu5x")
+theme_override_styles/disabled = ExtResource("3_gj6jv")
+theme_override_styles/focus = ExtResource("3_gj6jv")
 text = "Settings"
+
+[node name="MarginBetweenButton2" type="MarginContainer" parent="VBoxContainer/VBoxContainer" unique_id=1254584384]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="ExitButton" type="Button" parent="VBoxContainer/VBoxContainer" unique_id=1076801203]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_cfyvu")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = ExtResource("3_gj6jv")
+theme_override_styles/pressed = ExtResource("3_gj6jv")
+theme_override_styles/hover = ExtResource("4_clu5x")
+theme_override_styles/disabled = ExtResource("3_gj6jv")
+theme_override_styles/focus = ExtResource("3_gj6jv")
+text = "Exit"

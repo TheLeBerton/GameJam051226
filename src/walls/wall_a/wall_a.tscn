@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bikod7q63p8a6" path="res://src/walls/wall_a/draw_wall_a.gd" id="1_nx0t0"]
 [ext_resource type="Script" uid="uid://dgudt1dgoghfb" path="res://src/walls/wall_a/wall_a.gd" id="1_onp65"]
+[ext_resource type="Texture2D" uid="uid://b1mxr71fwgtqq" path="res://assets/wall_a.png" id="3_5xvhv"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_uvyak"]
 
@@ -12,3 +13,7 @@ script = ExtResource("1_onp65")
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1641090779]
 polygon = PackedVector2Array(0, -24, -40, -24, -62, -14, -81, 0, -95, 15, -95, 22, -90, 25, -84, 23, -61, 0, -33, -5, 0, -6, 8, -13, 8, -20)
 script = ExtResource("1_nx0t0")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1320647292]
+position = Vector2(-43, 0)
+texture = ExtResource("3_5xvhv")

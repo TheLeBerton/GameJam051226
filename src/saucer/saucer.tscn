@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://c5b75o4th4tpi" path="res://src/saucer/draw_saucer.gd" id="1_m5k8m"]
 [ext_resource type="Script" uid="uid://dew8ha2r13enq" path="res://src/saucer/saucer_collision.gd" id="2_e1qcu"]
 [ext_resource type="Texture2D" uid="uid://2566kpom5lto" path="res://assets/pixel_art_saucer.png" id="2_usmcv"]
+[ext_resource type="AudioStream" uid="uid://c14dcmr3sptl7" path="res://assets/sounds/warp.wav" id="5_bkcoc"]
 
 [node name="Saucer" type="Area2D" unique_id=1616136814]
 script = ExtResource("1_48ktr")
@@ -14,3 +15,6 @@ script = ExtResource("1_m5k8m")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1334680768]
 script = ExtResource("2_e1qcu")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1902398328]
+stream = ExtResource("5_bkcoc")

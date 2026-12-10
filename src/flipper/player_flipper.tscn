@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bpea5xbrgygue" path="res://src/flipper/control_flippers.gd" id="1_hbg5x"]
 [ext_resource type="PackedScene" uid="uid://dkvamf7vl16a" path="res://src/flipper/flipper.tscn" id="2_kd6i4"]
+[ext_resource type="Script" uid="uid://cmwtid3axevvg" path="res://src/flipper/player_flipper.gd" id="3_kd6i4"]
 
 [node name="PlayerFlipper" type="Node" unique_id=730178459 node_paths=PackedStringArray("flipper_left", "flipper_right")]
 script = ExtResource("1_hbg5x")
@@ -11,9 +12,9 @@ flipper_right = NodePath("FlipperRight")
 [node name="FlipperLeft" parent="." unique_id=704781322 instance=ExtResource("2_kd6i4")]
 position = Vector2(4.000001, 199)
 rotation = 1.5707964
+script = ExtResource("3_kd6i4")
 length_ratio = 0.18000000000000002
 
-[node name="FlipperRight" parent="." unique_id=477228468 instance=ExtResource("2_kd6i4")]
-position = Vector2(5, 449)
-rotation = -1.5707964
+[node name="FlipperRight" parent="." unique_id=1767698801 instance=ExtResource("2_kd6i4")]
+script = ExtResource("3_kd6i4")
 length_ratio = 0.18000000000000002

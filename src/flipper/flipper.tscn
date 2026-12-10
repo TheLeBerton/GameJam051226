@@ -3,6 +3,10 @@
 [ext_resource type="Script" uid="uid://bwo1nislwggnu" path="res://src/flipper/core_flipper.gd" id="1_bruuw"]
 [ext_resource type="Script" uid="uid://vk5fxcw14lmg" path="res://src/flipper/draw_flipper.gd" id="1_k1x16"]
 [ext_resource type="Script" uid="uid://cbvf3l2p8utmm" path="res://src/flipper/flipper_collision.gd" id="2_1ehra"]
+[ext_resource type="Script" uid="uid://dnp8a1jmhauwp" path="res://src/flipper_lock/flipper_grab_detection_component.gd" id="4_gio6o"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qo28a"]
+size = Vector2(11, 10)
 
 [node name="Flipper" type="RigidBody2D" unique_id=704781322]
 freeze = true
@@ -15,5 +19,12 @@ min_width = 5.0
 script = ExtResource("1_k1x16")
 
 [node name="CollisionShape2D" type="CollisionPolygon2D" parent="." unique_id=86036841]
-polygon = PackedVector2Array(0, -5, 100, -2.5, 100, 2.5, 0, 5)
+polygon = PackedVector2Array(0, -5, 97.2, -2.5, 97.2, 2.5, 0, 5)
 script = ExtResource("2_1ehra")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=590599610]
+script = ExtResource("4_gio6o")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=720518167]
+position = Vector2(5.5, 0)
+shape = SubResource("RectangleShape2D_qo28a")

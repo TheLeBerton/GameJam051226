@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://b2qrfkec1svoo" path="res://src/main/main_screen.gd" id="1_gx80m"]
 [ext_resource type="PackedScene" uid="uid://874vjaykcf2n" path="res://src/playfield/playfield.tscn" id="2_vj57n"]
 [ext_resource type="PackedScene" uid="uid://cywv8ifjyd4wa" path="res://src/flipper/player_flipper.tscn" id="3_76t5m"]
+[ext_resource type="Script" uid="uid://ddjlsfnwpshxp" path="res://lock_manager.gd" id="3_rstpf"]
+[ext_resource type="PackedScene" uid="uid://bu44g42qoiwxi" path="res://src/flipper_lock/flipper_lock.tscn" id="4_gxu1h"]
 [ext_resource type="PackedScene" uid="uid://dwivlcl01822e" path="res://src/flipper/ennemy_flipper.tscn" id="4_lx2fe"]
 [ext_resource type="PackedScene" uid="uid://vaks20upd75u" path="res://src/ball/ball.tscn" id="5_lvuu3"]
 [ext_resource type="PackedScene" uid="uid://dp7sv8fi5hf3k" path="res://src/obstacles/obstacles.tscn" id="6_rstpf"]
@@ -56,9 +58,27 @@ layer = -1
 
 [node name="Playfield" parent="Canvas" unique_id=1181016137 instance=ExtResource("2_vj57n")]
 
-[node name="PlayerFlipper" parent="Canvas/Playfield" unique_id=730178459 instance=ExtResource("3_76t5m")]
+[node name="LockManager" type="Node2D" parent="Canvas" unique_id=1222302877]
+script = ExtResource("3_rstpf")
+metadata/_custom_type_script = "uid://ddjlsfnwpshxp"
+
+[node name="Lock1Left" parent="Canvas/LockManager" unique_id=947622109 instance=ExtResource("4_gxu1h")]
+position = Vector2(8, 195)
+rotation = 1.5707964
+
+[node name="Lock1Right" parent="Canvas/LockManager" unique_id=929294568 instance=ExtResource("4_gxu1h")]
+position = Vector2(8, 449)
+rotation = -1.5707964
+side = 1
+
+[node name="Node2D" parent="Canvas/LockManager" unique_id=1182977457 instance=ExtResource("4_gxu1h")]
+z_index = 1
+position = Vector2(293, 170)
+rotation = 1.5707964
 
 [node name="EnemyFlipper" parent="Canvas" unique_id=585256097 instance=ExtResource("4_lx2fe")]
+
+[node name="PlayerFlipper" parent="Canvas" unique_id=730178459 instance=ExtResource("3_76t5m")]
 
 [node name="Ball" parent="Canvas" unique_id=215308065 instance=ExtResource("5_lvuu3")]
 position = Vector2(38, 288)

@@ -1,15 +1,16 @@
 @tool
 extends RigidBody2D
+class_name Flipper
 
 @export_range(0.01, 1.0) var length_ratio := 0.15 :
 	set(value) :
 		length_ratio = value
 		queue_redraw()
-@export var max_width := 24.0 : 
+@export var max_width := 10.0 : 
 	set(v) : 
 		max_width = v
 		queue_redraw()
-@export var min_width := 24.0 : 
+@export var min_width := 5.0 : 
 	set(v) : 
 		min_width = v
 		queue_redraw()

@@ -3,12 +3,17 @@
 [ext_resource type="Script" uid="uid://c7020q85kval3" path="res://src/bouncer/bouncybounce/bouncy_bounce.gd" id="1_48j1o"]
 [ext_resource type="Script" uid="uid://jnopyu4rjm3j" path="res://src/bouncer/bouncybounce/draw_bouncy_bounce.gd" id="1_kixw6"]
 [ext_resource type="Texture2D" uid="uid://bprjv2tmram2t" path="res://assets/pixel_art_bouncy_bounce.png" id="1_u4p6r"]
-[ext_resource type="Script" uid="uid://c1nw0nxh0mb22" path="res://src/bouncer/bouncybounce/collision_bouncy_bounce.gd" id="2_qojc4"]
+[ext_resource type="Script" uid="uid://dein5a0lupy23" path="res://src/bouncer/bouncybounce/play_sound.gd" id="5_a4hsg"]
+[ext_resource type="AudioStream" uid="uid://d2g3smynls3vj" path="res://assets/sounds/bumper.wav" id="6_dkowe"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_uvyak"]
 bounce = 1.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_uvyak"]
+radius = 45.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_35yjj"]
+radius = 50.0
 
 [node name="BouncyBounce" type="StaticBody2D" unique_id=1187240328]
 physics_material_override = SubResource("PhysicsMaterial_uvyak")
@@ -21,4 +26,12 @@ radius = 50.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1538958432]
 shape = SubResource("CircleShape2D_uvyak")
-script = ExtResource("2_qojc4")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1861132415]
+script = ExtResource("5_a4hsg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=6297591]
+shape = SubResource("CircleShape2D_35yjj")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=437498586]
+stream = ExtResource("6_dkowe")

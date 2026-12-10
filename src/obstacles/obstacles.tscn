@@ -13,7 +13,7 @@
 position = Vector2(576, 240)
 
 [node name="BouncyBounce2" parent="." unique_id=812563740 instance=ExtResource("1_tmpxr")]
-position = Vector2(496, 380)
+position = Vector2(44, 375)
 
 [node name="BouncyBounce3" parent="." unique_id=2069128499 instance=ExtResource("1_tmpxr")]
 position = Vector2(656, 380)

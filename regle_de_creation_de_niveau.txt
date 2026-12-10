@@ -1,0 +1,2 @@
+# les verrous initiales seront toujours gauche -> premier verrous dans l'arbre de node 
+droite -> deuxieme 

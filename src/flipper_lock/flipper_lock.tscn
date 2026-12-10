@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bu44g42qoiwxi"]
+
+[ext_resource type="Script" uid="uid://cykid266lr7x2" path="res://src/flipper_lock/draw_lock.gd" id="1_3847d"]
+[ext_resource type="Script" uid="uid://dnh5l8i1xfn0s" path="res://src/flipper_lock/flipper_lock.gd" id="1_gctlu"]
+[ext_resource type="Script" uid="uid://boql72qlor1au" path="res://src/flipper_lock/lock_detection_component.gd" id="3_gctlu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gctlu"]
+size = Vector2(15, 15)
+
+[node name="Node2D" type="Node2D" unique_id=947622109]
+script = ExtResource("1_gctlu")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=623138853]
+script = ExtResource("1_3847d")
+
+[node name="DetectionComponent" type="Area2D" parent="." unique_id=1071274426]
+script = ExtResource("3_gctlu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionComponent" unique_id=628013771]
+shape = SubResource("RectangleShape2D_gctlu")
+
+[connection signal="input_event" from="DetectionComponent" to="DetectionComponent" method="_on_input_event"]

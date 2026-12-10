@@ -39,6 +39,6 @@ func flip(flipper : RigidBody2D, rest : float, angle : float, current : Tween) -
 		
 	var tween = flipper.create_tween()
 	tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
-	tween.tween_property(flipper, "rotation", rest + angle, 0.15)
-	tween.tween_property(flipper, "rotation", rest, 0.2)
+	tween.tween_property(flipper, "rotation", rest + angle, 0.1)
+	tween.tween_property(flipper, "rotation", rest, 0.15)
 	return tween

@@ -1,9 +1,17 @@
 [gd_scene format=3 uid="uid://brnf2s6m5wuwm"]
 
 [ext_resource type="Script" uid="uid://cw7utxmfe50q4" path="res://src/corner/corner.gd" id="1_u2gga"]
+[ext_resource type="Script" uid="uid://bmw6c1sit23c2" path="res://src/corner/Canon.gd" id="2_a1jxb"]
 
 [node name="Corner" type="StaticBody2D" unique_id=70191222]
 script = ExtResource("1_u2gga")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=975789843]
-polygon = PackedVector2Array(0, 0, 200, 0, 0, 200)
+polygon = PackedVector2Array(0, 0, 194.4, 0, 0, 194.4)
+
+[node name="Cannon" type="Node2D" parent="." unique_id=222508219]
+position = Vector2(79.52232, 79.52232)
+rotation = 0.7853982
+script = ExtResource("2_a1jxb")
+launch_speed = 600.0
+anim_duration = 0.8

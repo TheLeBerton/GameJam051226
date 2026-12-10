@@ -57,19 +57,11 @@ script = ExtResource("1_gx80m")
 layer = -1
 
 [node name="Playfield" parent="Canvas" unique_id=1181016137 instance=ExtResource("2_vj57n")]
+ball_exit_spot = Vector2(250, 60)
 
 [node name="LockManager" type="Node2D" parent="Canvas" unique_id=1222302877]
 script = ExtResource("3_rstpf")
 metadata/_custom_type_script = "uid://ddjlsfnwpshxp"
-
-[node name="Lock1Left" parent="Canvas/LockManager" unique_id=947622109 instance=ExtResource("4_gxu1h")]
-position = Vector2(8, 195)
-rotation = 1.5707964
-
-[node name="Lock1Right" parent="Canvas/LockManager" unique_id=929294568 instance=ExtResource("4_gxu1h")]
-position = Vector2(8, 449)
-rotation = -1.5707964
-side = 1
 
 [node name="Node2D" parent="Canvas/LockManager" unique_id=1182977457 instance=ExtResource("4_gxu1h")]
 z_index = 1

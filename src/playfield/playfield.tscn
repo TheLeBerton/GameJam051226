@@ -4,9 +4,12 @@
 [ext_resource type="Script" uid="uid://cnw2w8djj7ibd" path="res://src/playground/playground_collision.gd" id="2_dgj6q"]
 [ext_resource type="Script" uid="uid://3x5tbgadfxuu" path="res://src/corner/draw_corners.gd" id="3_w16qn"]
 [ext_resource type="PackedScene" uid="uid://brnf2s6m5wuwm" path="res://src/corner/corner.tscn" id="4_mx0ju"]
+[ext_resource type="PackedScene" uid="uid://bu44g42qoiwxi" path="res://src/flipper_lock/flipper_lock.tscn" id="5_dgj6q"]
+[ext_resource type="PackedScene" uid="uid://cry4glbkxpd77" path="res://src/bouncer/megabounce/mega_bounce.tscn" id="6_w16qn"]
 
 [node name="Playfield" type="Node2D" unique_id=1181016137]
 script = ExtResource("1_o20o0")
+ball_exit_spot = null
 
 [node name="PlayGroundBody" type="StaticBody2D" parent="." unique_id=2142762]
 
@@ -24,3 +27,17 @@ color = Color(0.34901962, 0.13333334, 0.15294118, 1)
 [node name="Corners" type="Node" parent="." unique_id=1626220815]
 script = ExtResource("3_w16qn")
 corner_scene = ExtResource("4_mx0ju")
+
+[node name="FlipperLockLeft" parent="." unique_id=947622109 instance=ExtResource("5_dgj6q")]
+position = Vector2(8, 202)
+rotation = 1.5707964
+
+[node name="FlipperLockRight" parent="." unique_id=899461737 instance=ExtResource("5_dgj6q")]
+position = Vector2(8, 446)
+rotation = -1.5707964
+side = 1
+
+[node name="MegaBounce" parent="." unique_id=2138496116 instance=ExtResource("6_w16qn")]
+position = Vector2(576, 647)
+major = 390
+minor = 30

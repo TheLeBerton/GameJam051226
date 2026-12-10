@@ -1,5 +1,6 @@
 @tool
 extends StaticBody2D
+class_name Corner
 
 @export_range(0.01, 1.0) var size_ratio := 0.3
 @export var color := Color.GREEN
@@ -24,8 +25,14 @@ func _points() -> PackedVector2Array:
 	return [Vector2.ZERO, Vector2(maxsize, 0), Vector2(0, maxsize)]
 	
 func _rebuild():
+	var maxsize := get_leg_length()
 	$CollisionPolygon2D.polygon = _points()
+	if has_node("Cannon") :
+		var dir := Vector2(1, 1).normalized()
+		$Cannon.position = Vector2(maxsize, maxsize) / 2.0 - (dir * 25.0)
+		$Cannon.rotation = PI / 4
 	queue_redraw()
 	
 func _draw():
 	draw_colored_polygon(_points(), color)
+	

@@ -9,6 +9,7 @@ extends Area2D
 var incoming := false
 
 func _ready() -> void:
+	_stream.bus = "SFX"
 	body_entered.connect(_eat_that_ball)
 	body_exited.connect(_ball_exited)
 

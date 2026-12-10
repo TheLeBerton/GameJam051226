@@ -1,13 +1,17 @@
 extends Control
 
 var main_scene : PackedScene = preload("res://src/main/main_screen.tscn")
+var _settings_scene : PackedScene = preload("res://src/settings/settings.tscn")
 
+@onready var _settings_button : Button = $VBoxContainer/VBoxContainer/SettingsButton
 @onready var _exit_button : Button = $VBoxContainer/VBoxContainer/ExitButton
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	SettingsManager.load_settings()
 	var start_button : Button = $VBoxContainer/VBoxContainer/StartButton
 	start_button.pressed.connect(_on_start_button_pressed)
+	_settings_button.connect("button_down", _settings_button_pressed)
 	_exit_button.connect("button_down", _exit_game)
 
 func _exit_game() -> void:
@@ -17,3 +21,6 @@ func _exit_game() -> void:
 
 func _on_start_button_pressed() -> void : 
 	get_tree().change_scene_to_packed(main_scene)
+
+func _settings_button_pressed() -> void :
+	get_tree().change_scene_to_packed(_settings_scene)

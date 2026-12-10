@@ -9,6 +9,7 @@ extends Area2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	_stream.bus = "SFX"
 	body_entered.connect(_eat_that_ball)
 
 func _eat_that_ball(body: Node2D) -> void:

@@ -5,7 +5,8 @@ const SETTINGS_PATH := "user://settings.cfg"
 #other setts later
 var settings := {
 	"master_volumes" : 1.0,
-	"music_volumes" : 0.8,	
+	"music_volumes" : 0.8,
+	"sfx_volume" : 0.0,
 }
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -30,5 +31,14 @@ func load_settings() :
 	
 	for key in settings : 
 		settings[key] = config_file.get_value("settings", key, settings[key])
-		
+	
+	var volumes := {
+		"Master": "master_volumes",
+		"Music": "music_volumes",
+		"SFX": "sfx_volume"}
+	
+	for key in volumes:
+		print(key)
+		var idx := AudioServer.get_bus_index(key)
+		AudioServer.set_bus_volume_db(idx, linear_to_db(settings[volumes[key]]))
 	#apply settings 

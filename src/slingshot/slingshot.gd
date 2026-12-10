@@ -27,6 +27,7 @@ extends Area2D
 func _ready() -> void:
 	_update_shape()
 	body_entered.connect(_bounce_that_ball)
+	_stream.bus = "SFX"
 
 func _update_shape() -> void:
 	if _sprite != null:

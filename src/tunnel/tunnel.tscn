@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://bcyf7xylae876" path="res://src/tunnel/a.gd" id="1_r47mm"]
 [ext_resource type="Script" uid="uid://0hfyaot6x1nb" path="res://src/tunnel/collision.gd" id="2_66sbi"]
 [ext_resource type="Texture2D" uid="uid://cvj7s135jdv5i" path="res://assets/tunnel.png" id="3_lw1tf"]
+[ext_resource type="AudioStream" uid="uid://ciijqimwhbesn" path="res://assets/sounds/swoosh.mp3" id="6_ugdca"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_r47mm"]
 
@@ -39,3 +40,6 @@ script = ExtResource("1_i2sse")
 [node name="CollisionB" type="CollisionShape2D" parent="B" unique_id=251617593]
 shape = SubResource("CircleShape2D_1jyn5")
 script = ExtResource("2_66sbi")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2108851796]
+stream = ExtResource("6_ugdca")

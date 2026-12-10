@@ -22,6 +22,7 @@ extends Area2D
 
 @onready var _sprite : Sprite2D = $Sprite
 @onready var _collision : CollisionShape2D = $Collision
+@onready var _stream : AudioStreamPlayer2D = $AudioStreamPlayer2D
 
 func _ready() -> void:
 	_update_shape()
@@ -51,6 +52,7 @@ func _bounce_that_ball(body: Node2D) -> void:
 	if vel.dot(normal) > 0.0:
 		return
 	
+	_stream.play()
 	vel -= normal * vel.dot(normal)
 	body.linear_velocity = vel + normal * force
 	if _tween != null:

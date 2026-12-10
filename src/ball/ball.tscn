@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://vaks20upd75u"]
 
 [ext_resource type="Script" uid="uid://b1nmebt82q36n" path="res://src/ball/ball_core.gd" id="1_biv8x"]
+[ext_resource type="Texture2D" uid="uid://dgeuwm2pm3pox" path="res://assets/ball.png" id="2_0qq1y"]
 [ext_resource type="Script" uid="uid://niwr6hpxunlc" path="res://src/ball/draw_ball.gd" id="2_6xd6y"]
 [ext_resource type="Script" uid="uid://cylbayhe65i8d" path="res://src/ball/ball_collisionshape.gd" id="3_0p2w7"]
 
@@ -19,9 +20,11 @@ max_contacts_reported = 5
 script = ExtResource("1_biv8x")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1441798935]
+texture = ExtResource("2_0qq1y")
 script = ExtResource("2_6xd6y")
 radius = 12.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=510599434]
+visible = false
 shape = SubResource("CircleShape2D_w0p2i")
 script = ExtResource("3_0p2w7")

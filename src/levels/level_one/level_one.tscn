@@ -1,0 +1,218 @@
+[gd_scene format=3 uid="uid://dsevi3wyrjwvc"]
+
+[ext_resource type="Script" uid="uid://ccw2px7oiq3uq" path="res://src/levels/level_one/level_one.gd" id="1_gln1t"]
+[ext_resource type="PackedScene" uid="uid://874vjaykcf2n" path="res://src/playfield/playfield.tscn" id="2_y38ah"]
+[ext_resource type="Script" uid="uid://ddjlsfnwpshxp" path="res://lock_manager.gd" id="3_bc5gj"]
+[ext_resource type="PackedScene" uid="uid://dwivlcl01822e" path="res://src/flipper/ennemy_flipper.tscn" id="4_qhb0o"]
+[ext_resource type="PackedScene" uid="uid://cywv8ifjyd4wa" path="res://src/flipper/player_flipper.tscn" id="5_gjbjm"]
+[ext_resource type="PackedScene" uid="uid://bheswi5t46gd3" path="res://src/bouncer/bounce_wall/bounce_wall.tscn" id="6_idkif"]
+[ext_resource type="PackedScene" uid="uid://c5bev8p07o7hx" path="res://src/bouncer/bouncybounce/bouncy_bounce.tscn" id="7_ymet3"]
+[ext_resource type="Script" uid="uid://bikod7q63p8a6" path="res://src/walls/wall_a/draw_wall_a.gd" id="8_dgnnw"]
+[ext_resource type="PackedScene" uid="uid://cs18esdeuk866" path="res://src/slingshot/slingshot.tscn" id="9_dpwhx"]
+[ext_resource type="PackedScene" uid="uid://cry4glbkxpd77" path="res://src/bouncer/megabounce/mega_bounce.tscn" id="10_waveg"]
+[ext_resource type="AudioStream" uid="uid://wrq0jgf76pd3" path="res://assets/music/music1.mp3" id="11_y8vlk"]
+
+[node name="LevelOne" type="Node2D" unique_id=191085781]
+script = ExtResource("1_gln1t")
+
+[node name="Playfield" parent="." unique_id=1181016137 instance=ExtResource("2_y38ah")]
+ball_exit_spot = Vector2(250, 60)
+
+[node name="LockManager" type="Node2D" parent="." unique_id=1552431946]
+script = ExtResource("3_bc5gj")
+metadata/_custom_type_script = "uid://ddjlsfnwpshxp"
+
+[node name="EnnemyFlippers" parent="." unique_id=585256097 instance=ExtResource("4_qhb0o")]
+
+[node name="PlayerFlipper" parent="." unique_id=730178459 instance=ExtResource("5_gjbjm")]
+
+[node name="BounceWall" parent="." unique_id=827740893 instance=ExtResource("6_idkif")]
+position = Vector2(413.00003, 414.99997)
+rotation = -0.52185345
+scale = Vector2(1.5, 1)
+
+[node name="BouncyBounce" parent="." unique_id=1187240328 instance=ExtResource("7_ymet3")]
+position = Vector2(579, 142)
+scale = Vector2(0.2, 0.2)
+
+[node name="BouncyBounce3" parent="." unique_id=788188413 instance=ExtResource("7_ymet3")]
+position = Vector2(716, 144)
+scale = Vector2(0.2, 0.2)
+
+[node name="BouncyBounce6" parent="." unique_id=1744783438 instance=ExtResource("7_ymet3")]
+position = Vector2(811, 146)
+scale = Vector2(0.2, 0.2)
+
+[node name="BouncyBounce4" parent="." unique_id=2003223581 instance=ExtResource("7_ymet3")]
+position = Vector2(747, 244)
+scale = Vector2(0.2, 0.2)
+
+[node name="BouncyBounce5" parent="." unique_id=131520373 instance=ExtResource("7_ymet3")]
+position = Vector2(816, 236)
+scale = Vector2(0.2, 0.2)
+
+[node name="BouncyBounce7" parent="." unique_id=1155528162 instance=ExtResource("7_ymet3")]
+position = Vector2(649, 165)
+scale = Vector2(0.2, 0.2)
+
+[node name="BouncyBounce8" parent="." unique_id=1628552309 instance=ExtResource("7_ymet3")]
+position = Vector2(686, 247)
+scale = Vector2(0.2, 0.2)
+
+[node name="BouncyBounce9" parent="." unique_id=154645829 instance=ExtResource("7_ymet3")]
+position = Vector2(609, 55)
+scale = Vector2(0.3, 0.3)
+
+[node name="BouncyBounce10" parent="." unique_id=1288201701 instance=ExtResource("7_ymet3")]
+position = Vector2(706, 56)
+scale = Vector2(0.3, 0.3)
+
+[node name="BouncyBounce2" parent="." unique_id=559914936 instance=ExtResource("7_ymet3")]
+position = Vector2(582, 239)
+scale = Vector2(0.2, 0.2)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=544947320]
+position = Vector2(552, 104)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=554334712]
+polygon = PackedVector2Array(2, 7, 202, 7, 258, 15, 290, 23, 314, 31, 298, 55, 282, 31, 250, 23, 202, 15, 2, 15)
+script = ExtResource("8_dgnnw")
+color = Color(0.24313726, 0.19215687, 0.21568628, 1)
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1954856543]
+position = Vector2(552, 280)
+scale = Vector2(1, -1)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D2" unique_id=589387371]
+polygon = PackedVector2Array(2, 7, 202, 7, 258, 15, 290, 23, 314, 31, 298, 55, 282, 31, 250, 23, 202, 15, 2, 15)
+script = ExtResource("8_dgnnw")
+
+[node name="Slingshot" parent="." unique_id=1380338568 instance=ExtResource("9_dpwhx")]
+position = Vector2(606, 110)
+size = Vector2(100, 3)
+force = 400.0
+
+[node name="Slingshot5" parent="." unique_id=364055810 instance=ExtResource("9_dpwhx")]
+position = Vector2(631, 264)
+size = Vector2(100, 3)
+force = 400.0
+
+[node name="Slingshot9" parent="." unique_id=1562102911 instance=ExtResource("9_dpwhx")]
+position = Vector2(918, 484.99997)
+rotation = 0.40142572
+size = Vector2(180, 5)
+force = 400.0
+
+[node name="Slingshot10" parent="." unique_id=1756675049 instance=ExtResource("9_dpwhx")]
+position = Vector2(855.99994, 355.99997)
+rotation = -1.2042772
+size = Vector2(180, 5)
+force = 400.0
+
+[node name="Slingshot6" parent="." unique_id=1383906088 instance=ExtResource("9_dpwhx")]
+position = Vector2(797.99994, 267)
+rotation = -0.17453292
+size = Vector2(65, 3)
+force = 400.0
+
+[node name="Slingshot13" parent="." unique_id=1756779781 instance=ExtResource("9_dpwhx")]
+position = Vector2(959.99994, 576)
+rotation = -0.76096356
+size = Vector2(35, 5)
+force = 400.0
+
+[node name="Slingshot7" parent="." unique_id=1415023591 instance=ExtResource("9_dpwhx")]
+position = Vector2(787.00006, 258.00003)
+rotation = -0.17453292
+size = Vector2(65, 3)
+force = 400.0
+
+[node name="Slingshot8" parent="." unique_id=649788519 instance=ExtResource("9_dpwhx")]
+position = Vector2(718, 264)
+size = Vector2(65, 3)
+force = 400.0
+
+[node name="Slingshot2" parent="." unique_id=224364759 instance=ExtResource("9_dpwhx")]
+position = Vector2(708, 110)
+size = Vector2(100, 3)
+force = 400.0
+
+[node name="Slingshot3" parent="." unique_id=206895373 instance=ExtResource("9_dpwhx")]
+position = Vector2(838.99994, 125.99998)
+rotation = 0.27925268
+size = Vector2(50, 3)
+force = 400.0
+
+[node name="Slingshot4" parent="." unique_id=2092446502 instance=ExtResource("9_dpwhx")]
+position = Vector2(785.9999, 114.999985)
+rotation = 0.13962634
+size = Vector2(45, 3)
+force = 400.0
+
+[node name="MegaBounce" parent="." unique_id=2138496116 instance=ExtResource("10_waveg")]
+position = Vector2(472, 463)
+
+[node name="MegaBounce2" parent="." unique_id=1673688101 instance=ExtResource("10_waveg")]
+position = Vector2(799, 322)
+rotation = -0.5235988
+
+[node name="MegaBounce3" parent="." unique_id=652072123 instance=ExtResource("10_waveg")]
+position = Vector2(704, 383.99997)
+rotation = -0.5235988
+
+[node name="MegaBounce4" parent="." unique_id=1490866210 instance=ExtResource("10_waveg")]
+position = Vector2(616, 447.99997)
+rotation = -0.5235988
+
+[node name="BounceWall2" parent="." unique_id=1766484719 instance=ExtResource("6_idkif")]
+position = Vector2(531, 417.00003)
+rotation = 0.61086524
+scale = Vector2(1.5, 1)
+
+[node name="BounceWall3" parent="." unique_id=548932161 instance=ExtResource("6_idkif")]
+position = Vector2(414.00006, 509)
+rotation = -2.6179938
+scale = Vector2(1.5, 1)
+
+[node name="BounceWall4" parent="." unique_id=1709157242 instance=ExtResource("6_idkif")]
+position = Vector2(530.00006, 504.00006)
+rotation = 2.443461
+scale = Vector2(1.5, 1)
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=515899197]
+position = Vector2(828, 443)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D3" unique_id=1693561577]
+polygon = PackedVector2Array(-2, 0, 64, -172, 186, 80)
+script = ExtResource("8_dgnnw")
+color = Color(0.2901961, 0.69411767, 0, 1)
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="." unique_id=248350423]
+position = Vector2(885, 525)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D4" unique_id=1402116362]
+position = Vector2(3, -13)
+polygon = PackedVector2Array(-77, -45, -93, -45, -93, -29, 59, 75, 91, 43)
+script = ExtResource("8_dgnnw")
+color = Color(0.2901961, 0.69411767, 0, 1)
+
+[node name="Slingshot11" parent="." unique_id=1558150431 instance=ExtResource("9_dpwhx")]
+position = Vector2(895.99994, 512)
+rotation = 0.4886922
+size = Vector2(180, 5)
+force = 400.0
+
+[node name="Slingshot12" parent="." unique_id=449467588 instance=ExtResource("9_dpwhx")]
+position = Vector2(872, 536.00006)
+rotation = 0.5934119
+size = Vector2(180, 6)
+force = 400.0
+
+[node name="BouncyBounce11" parent="." unique_id=1566967048 instance=ExtResource("7_ymet3")]
+position = Vector2(288, 112)
+scale = Vector2(0.8, 0.8)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1295657085]
+stream = ExtResource("11_y8vlk")
+autoplay = true
+bus = &"Music"

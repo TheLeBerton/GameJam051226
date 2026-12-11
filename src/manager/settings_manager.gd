@@ -9,6 +9,12 @@ var settings := {
 	"sfx_volume" : 1.0,
 }
 
+var level_unlocked := {
+	"1" : [true, preload("res://src/levels/level_one/level_one.tscn")],
+	"2" : [true, preload("res://src/levels/level_two/level_two.tscn")],
+}
+var selected_level : PackedScene  = null
+var selected_level_int : int = -1
 enum Bus { MASTER, MUSIC, SFX }
 
 class BusInfo:
@@ -32,6 +38,9 @@ func save_settings():
 	
 	for key in settings : 
 		config_file.set_value("settings", key, settings[key])
+	
+	for key in level_unlocked : 
+		config_file.set_value("level_unlocked", key, level_unlocked[key][0]) 
 		
 	config_file.save(SETTINGS_PATH)
 	
@@ -45,6 +54,9 @@ func load_settings() :
 	
 	for key in settings : 
 		settings[key] = config_file.get_value("settings", key, settings[key])
+	
+	for key in level_unlocked : 
+		level_unlocked[key] = config_file.get_value("level_unlocked", key, level_unlocked[key])
 
 	for bus in buses.keys():
 		_update_audio_server(bus)
@@ -62,6 +74,9 @@ func _update_audio_server(bus: Bus) -> void:
 func get_volume(bus: Bus) -> float:
 	return settings[_bus_key(bus)]
 
+func get_level_unlocked() -> Dictionary : 
+	return level_unlocked
+	
 func set_volume(bus: Bus, value: float) -> void:
 	if value < 0.0 or value > 1.0:
 		return

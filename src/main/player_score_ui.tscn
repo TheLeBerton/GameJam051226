@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://crn1w8tkcflo2"]
+
+[ext_resource type="Script" uid="uid://drg6j1b3x745a" path="res://src/main/in_game_ui.gd" id="1_bpclq"]
+
+[node name="Control" type="Control" unique_id=869523027]
+layout_mode = 3
+anchor_left = 0.05
+anchor_top = 0.05
+anchor_right = 0.05
+anchor_bottom = 0.05
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_bpclq")
+
+[node name="PlayerScore" type="RichTextLabel" parent="." unique_id=1141416623]
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 25
+text = "50"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EnemyScore" type="RichTextLabel" parent="." unique_id=1797827676]
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 1000.0
+offset_right = 1040.0
+offset_bottom = 40.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 25
+text = "50"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1

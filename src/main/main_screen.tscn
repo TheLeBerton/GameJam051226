@@ -1,16 +1,9 @@
 [gd_scene format=3 uid="uid://vkgjhgqea6gg"]
 
 [ext_resource type="Script" uid="uid://b2qrfkec1svoo" path="res://src/main/main_screen.gd" id="1_gx80m"]
-[ext_resource type="PackedScene" uid="uid://874vjaykcf2n" path="res://src/playfield/playfield.tscn" id="2_vj57n"]
-[ext_resource type="PackedScene" uid="uid://cywv8ifjyd4wa" path="res://src/flipper/player_flipper.tscn" id="3_76t5m"]
-[ext_resource type="Script" uid="uid://ddjlsfnwpshxp" path="res://lock_manager.gd" id="3_rstpf"]
-[ext_resource type="PackedScene" uid="uid://bu44g42qoiwxi" path="res://src/flipper_lock/flipper_lock.tscn" id="4_gxu1h"]
-[ext_resource type="PackedScene" uid="uid://dwivlcl01822e" path="res://src/flipper/ennemy_flipper.tscn" id="4_lx2fe"]
-[ext_resource type="PackedScene" uid="uid://vaks20upd75u" path="res://src/ball/ball.tscn" id="5_lvuu3"]
-[ext_resource type="PackedScene" uid="uid://dp7sv8fi5hf3k" path="res://src/obstacles/obstacles.tscn" id="6_rstpf"]
-[ext_resource type="Script" uid="uid://drg6j1b3x745a" path="res://src/main/in_game_ui.gd" id="7_vj57n"]
 [ext_resource type="Script" uid="uid://bpq6h7d37ea5g" path="res://src/main/game_finished_control.gd" id="8_76t5m"]
 [ext_resource type="FontFile" uid="uid://gjwe0otrksrb" path="res://assets/fonts/Oi-Regular.ttf" id="9_lx2fe"]
+[ext_resource type="PackedScene" uid="uid://crn1w8tkcflo2" path="res://src/main/player_score_ui.tscn" id="9_rstpf"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_76t5m"]
 content_margin_left = 4.0
@@ -50,69 +43,11 @@ corner_detail = 5
 shadow_size = 5
 shadow_offset = Vector2(5, 5)
 
-[node name="MainScreen" type="Node" unique_id=1504401650]
+[node name="MainScreen" type="Node2D" unique_id=1231574341]
 script = ExtResource("1_gx80m")
 
-[node name="Canvas" type="CanvasLayer" parent="." unique_id=932391952]
-layer = -1
-
-[node name="Playfield" parent="Canvas" unique_id=1181016137 instance=ExtResource("2_vj57n")]
-ball_exit_spot = Vector2(250, 60)
-
-[node name="LockManager" type="Node2D" parent="Canvas" unique_id=1222302877]
-script = ExtResource("3_rstpf")
-metadata/_custom_type_script = "uid://ddjlsfnwpshxp"
-
-[node name="Node2D" parent="Canvas/LockManager" unique_id=1182977457 instance=ExtResource("4_gxu1h")]
-z_index = 1
-position = Vector2(293, 170)
-rotation = 1.5707964
-
-[node name="EnemyFlipper" parent="Canvas" unique_id=585256097 instance=ExtResource("4_lx2fe")]
-
-[node name="PlayerFlipper" parent="Canvas" unique_id=730178459 instance=ExtResource("3_76t5m")]
-
-[node name="Ball" parent="Canvas" unique_id=215308065 instance=ExtResource("5_lvuu3")]
-position = Vector2(38, 288)
-
-[node name="Obstacles" parent="Canvas" unique_id=713097956 instance=ExtResource("6_rstpf")]
-
-[node name="Control" type="Control" parent="." unique_id=918099240]
-layout_mode = 3
-anchor_left = 0.05
-anchor_top = 0.05
-anchor_right = 0.05
-anchor_bottom = 0.05
-offset_right = 40.0
-offset_bottom = 40.0
-script = ExtResource("7_vj57n")
-
-[node name="PlayerScore" type="RichTextLabel" parent="Control" unique_id=2081505926]
-custom_maximum_size = Vector2(100, 100)
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-theme_override_colors/default_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/normal_font_size = 25
-text = "50"
-fit_content = true
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="EnemyScore" type="RichTextLabel" parent="Control" unique_id=432007325]
-custom_maximum_size = Vector2(100, 100)
-layout_mode = 0
-offset_left = 1000.0
-offset_right = 1040.0
-offset_bottom = 40.0
-theme_override_colors/default_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/normal_font_size = 25
-text = "50"
-fit_content = true
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="GameFinishedControl" type="Control" parent="." unique_id=1336032419]
+z_index = 1
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
@@ -179,3 +114,6 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_lvuu3")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_76t5m")
 theme_override_styles/focus = SubResource("StyleBoxFlat_76t5m")
 text = "Home"
+
+[node name="Control" parent="." unique_id=869523027 instance=ExtResource("9_rstpf")]
+z_index = 1

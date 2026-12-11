@@ -17,6 +17,12 @@ func _ready() -> void:
 	_restart_button.connect("button_down", restart_requested.emit)
 	_home_button.connect("button_down", home_requested.emit)
 
+
+func hide_all() -> void : 
+	_winner_label.visible = false
+	_next_level_button.visible = false
+	_home_button.visible = false
+	
 func _game_finished(winner: String) -> void:
 	get_tree().paused = true
 	_winner_label.text = "Winner %s" % winner

@@ -6,17 +6,37 @@
 [ext_resource type="PackedScene" uid="uid://brnf2s6m5wuwm" path="res://src/corner/corner.tscn" id="4_mx0ju"]
 [ext_resource type="PackedScene" uid="uid://bu44g42qoiwxi" path="res://src/flipper_lock/flipper_lock.tscn" id="5_dgj6q"]
 [ext_resource type="PackedScene" uid="uid://cry4glbkxpd77" path="res://src/bouncer/megabounce/mega_bounce.tscn" id="6_w16qn"]
+[ext_resource type="Script" uid="uid://db6uodn5k0dax" path="res://src/goal/Goal.gd" id="7_mx0ju"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_iq6pp"]
+a = Vector2(1152, 0)
+b = Vector2(0, 0)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_qo28a"]
+a = Vector2(1152, 648)
+b = Vector2(0, 648)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mx0ju"]
+size = Vector2(210, 336)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_okqx6"]
+size = Vector2(242.5, 392)
 
 [node name="Playfield" type="Node2D" unique_id=1181016137]
 script = ExtResource("1_o20o0")
-ball_exit_spot = null
 
 [node name="PlayGroundBody" type="StaticBody2D" parent="." unique_id=2142762]
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="PlayGroundBody" unique_id=1530369596]
 build_mode = 1
-polygon = PackedVector2Array(0, 0, 1152, 0, 1152, 648, 0, 648)
+polygon = PackedVector2Array(216, 744, 1136, 712, 1152, 648, 192, 648)
 script = ExtResource("2_dgj6q")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayGroundBody" unique_id=687243622]
+shape = SubResource("SegmentShape2D_iq6pp")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="PlayGroundBody" unique_id=300878237]
+shape = SubResource("SegmentShape2D_qo28a")
 
 [node name="PlayGroundBackground" type="ColorRect" parent="." unique_id=1095760354]
 offset_right = 1152.0
@@ -41,3 +61,21 @@ side = 1
 position = Vector2(576, 647)
 major = 390
 minor = 30
+
+[node name="PlayerGoal" type="Area2D" parent="." unique_id=1467695476]
+position = Vector2(-160, 344)
+script = ExtResource("7_mx0ju")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerGoal" unique_id=2135996538]
+position = Vector2(49, -24)
+shape = SubResource("RectangleShape2D_mx0ju")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=201255963]
+script = ExtResource("7_mx0ju")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2138705707]
+position = Vector2(1273.25, 324)
+shape = SubResource("RectangleShape2D_okqx6")
+
+[connection signal="body_entered" from="PlayerGoal" to="PlayerGoal" method="_on_body_entered"]
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

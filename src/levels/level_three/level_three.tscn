@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://ddjlsfnwpshxp" path="res://lock_manager.gd" id="2_0a7t2"]
 [ext_resource type="PackedScene" uid="uid://dwivlcl01822e" path="res://src/flipper/ennemy_flipper.tscn" id="3_jiwff"]
 [ext_resource type="PackedScene" uid="uid://cywv8ifjyd4wa" path="res://src/flipper/player_flipper.tscn" id="4_i6666"]
+[ext_resource type="Script" uid="uid://bikod7q63p8a6" path="res://src/walls/wall_a/draw_wall_a.gd" id="5_un77g"]
+[ext_resource type="PackedScene" uid="uid://byunab2lq0ev" path="res://src/tunnel/tunnel.tscn" id="6_iwxro"]
 
 [node name="level_three" type="Node2D" unique_id=1109622888]
 
@@ -17,3 +19,17 @@ metadata/_custom_type_script = "uid://ddjlsfnwpshxp"
 [node name="EnnemyFlippers" parent="." unique_id=585256097 instance=ExtResource("3_jiwff")]
 
 [node name="PlayerFlipper" parent="." unique_id=730178459 instance=ExtResource("4_i6666")]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=571864064]
+position = Vector2(176, 192)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=784084922]
+polygon = PackedVector2Array(144, -152, 0, 0, 0, 40, 48, 40, 56, 0, 144, -104, 168, -128, 584, -168)
+script = ExtResource("5_un77g")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1529729797]
+position = Vector2(320, 384)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D2" unique_id=1678932421]
+
+[node name="Tunnels" parent="." unique_id=1462772568 instance=ExtResource("6_iwxro")]

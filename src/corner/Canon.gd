@@ -3,7 +3,7 @@ extends Node2D
 class_name Cannon
 
 @export var launch_speed := 250.0
-@export var anim_duration := 0.3
+@export var anim_duration := 0.4
 @export var barrel_length := 30.0 :
 	set(value):
 		barrel_length = value

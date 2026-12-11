@@ -16,7 +16,6 @@
 script = ExtResource("1_gln1t")
 
 [node name="Playfield" parent="." unique_id=1181016137 instance=ExtResource("2_y38ah")]
-ball_exit_spot = Vector2(250, 60)
 
 [node name="LockManager" type="Node2D" parent="." unique_id=1552431946]
 script = ExtResource("3_bc5gj")

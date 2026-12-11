@@ -1,6 +1,6 @@
 extends Node
 
-@export var winning_score: int = 1000
+@export var winning_score: int = 100
 
 var scores := {"player": 0, "ai": 0}
 

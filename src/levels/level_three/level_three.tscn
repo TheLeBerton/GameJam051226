@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cxhd2g8xgbfr8"]
+
+[ext_resource type="PackedScene" uid="uid://874vjaykcf2n" path="res://src/playfield/playfield.tscn" id="1_qyvp2"]
+[ext_resource type="Script" uid="uid://ddjlsfnwpshxp" path="res://lock_manager.gd" id="2_0a7t2"]
+[ext_resource type="PackedScene" uid="uid://dwivlcl01822e" path="res://src/flipper/ennemy_flipper.tscn" id="3_jiwff"]
+[ext_resource type="PackedScene" uid="uid://cywv8ifjyd4wa" path="res://src/flipper/player_flipper.tscn" id="4_i6666"]
+
+[node name="level_three" type="Node2D" unique_id=1109622888]
+
+[node name="Playfield" parent="." unique_id=1181016137 instance=ExtResource("1_qyvp2")]
+ball_exit_spot = Vector2(250, 60)
+
+[node name="LockManager" type="Node2D" parent="." unique_id=412810974]
+script = ExtResource("2_0a7t2")
+metadata/_custom_type_script = "uid://ddjlsfnwpshxp"
+
+[node name="EnnemyFlippers" parent="." unique_id=585256097 instance=ExtResource("3_jiwff")]
+
+[node name="PlayerFlipper" parent="." unique_id=730178459 instance=ExtResource("4_i6666")]

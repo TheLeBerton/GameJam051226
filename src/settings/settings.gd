@@ -10,15 +10,13 @@ extends Control
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	var settings = SettingsManager.load_settings()
-	_master_slider.value = SettingsManager.settings["master_volumes"]
-	_music_slider.value = SettingsManager.settings["music_volumes"]
-	_sfx_slider.value = SettingsManager.settings["sfx_volume"]
+	_master_slider.value = SettingsManager.get_volume(SettingsManager.Bus.MASTER)
+	_music_slider.value = SettingsManager.get_volume(SettingsManager.Bus.MUSIC)
+	_sfx_slider.value = SettingsManager.get_volume(SettingsManager.Bus.SFX)
 	_home_button.connect("button_down", _go_home)
 
 func _go_home() -> void:
-	SettingsManager.settings["master_volumes"] = _master_slider.value
-	SettingsManager.settings["music_volumes"] = _music_slider.value
-	SettingsManager.settings["sfx_volume"] = _sfx_slider.value
-	SettingsManager.save_settings()
+	SettingsManager.set_volume(SettingsManager.Bus.MASTER, _master_slider.value)
+	SettingsManager.set_volume(SettingsManager.Bus.MUSIC, _music_slider.value)
+	SettingsManager.set_volume(SettingsManager.Bus.SFX, _sfx_slider.value)
 	get_tree().change_scene_to_file(main_menu_path)

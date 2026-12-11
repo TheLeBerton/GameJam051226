@@ -4,14 +4,28 @@ const SETTINGS_PATH := "user://settings.cfg"
 
 #other setts later
 var settings := {
-	"master_volumes" : 1.0,
-	"music_volumes" : 0.8,
+	"master_volume" : 1.0,
+	"music_volume" : 0.8,
 	"sfx_volume" : 0.0,
 }
-# Called when the node enters the scene tree for the first time.
+
+enum Bus { MASTER, MUSIC, SFX }
+
+class BusInfo:
+	var bus: String
+	var key: String
+	func _init(b: String, k: String) -> void:
+		bus = b
+		key = k
+
+var buses := {
+	Bus.MASTER: BusInfo.new("Master", "master_volume"),
+	Bus.MUSIC: BusInfo.new("Music", "music_volume"),
+	Bus.SFX: BusInfo.new("SFX", "sfx_volume"),
+}
+
 func _ready() -> void:
 	load_settings()
-	pass # Replace with function body.
 
 func save_settings():
 	var config_file = ConfigFile.new()
@@ -31,14 +45,26 @@ func load_settings() :
 	
 	for key in settings : 
 		settings[key] = config_file.get_value("settings", key, settings[key])
-	
-	var volumes := {
-		"Master": "master_volumes",
-		"Music": "music_volumes",
-		"SFX": "sfx_volume"}
-	
-	for key in volumes:
-		print(key)
-		var idx := AudioServer.get_bus_index(key)
-		AudioServer.set_bus_volume_db(idx, linear_to_db(settings[volumes[key]]))
-	#apply settings 
+
+	for bus in buses.keys():
+		_update_audio_server(bus)
+
+func _bus_bus(bus: Bus) -> String:
+	return buses[bus].bus
+
+func _bus_key(bus: Bus) -> String:
+	return buses[bus].key
+
+func _update_audio_server(bus: Bus) -> void:
+	var idx := AudioServer.get_bus_index(_bus_bus(bus))
+	AudioServer.set_bus_volume_db(idx, linear_to_db(settings[_bus_key(bus)]))
+
+func get_volume(bus: Bus) -> float:
+	return settings[_bus_key(bus)]
+
+func set_volume(bus: Bus, value: float) -> void:
+	if value < 0.0 or value > 1.0:
+		return
+	settings[_bus_key(bus)] = value
+	_update_audio_server(bus)
+	save_settings()

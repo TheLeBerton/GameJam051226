@@ -5,8 +5,8 @@ const SETTINGS_PATH := "user://settings.cfg"
 #other setts later
 var settings := {
 	"master_volume" : 1.0,
-	"music_volume" : 0.8,
-	"sfx_volume" : 0.0,
+	"music_volume" : 0.4,
+	"sfx_volume" : 1.0,
 }
 
 enum Bus { MASTER, MUSIC, SFX }

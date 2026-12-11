@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://bikod7q63p8a6" path="res://src/walls/wall_a/draw_wall_a.gd" id="9_6t2mo"]
 [ext_resource type="PackedScene" uid="uid://cs18esdeuk866" path="res://src/slingshot/slingshot.tscn" id="9_466b2"]
 [ext_resource type="PackedScene" uid="uid://cry4glbkxpd77" path="res://src/bouncer/megabounce/mega_bounce.tscn" id="10_evv1w"]
+[ext_resource type="AudioStream" uid="uid://wrq0jgf76pd3" path="res://assets/music/music1.mp3" id="11_6t2mo"]
 
 [node name="LevelOne" type="Node2D" unique_id=191085781]
 script = ExtResource("1_ojold")
@@ -210,3 +211,8 @@ force = 400.0
 [node name="BouncyBounce11" parent="." unique_id=1566967048 instance=ExtResource("7_466b2")]
 position = Vector2(288, 112)
 scale = Vector2(0.8, 0.8)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1295657085]
+stream = ExtResource("11_6t2mo")
+autoplay = true
+bus = &"Music"

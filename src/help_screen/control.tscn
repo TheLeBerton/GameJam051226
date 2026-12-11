@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://cdxkddlerifga"]
+
+[ext_resource type="Script" uid="uid://dew43rjy3ki0v" path="res://src/help_screen/control.gd" id="1_oljep"]
+[ext_resource type="FontFile" uid="uid://dr6x4a5rkpk6" path="res://assets/fonts/BungeeSpice-Regular.ttf" id="2_rrdtm"]
+
+[node name="Control" type="Control" unique_id=323741917]
+z_index = 4
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_oljep")
+
+[node name="GrayScale" type="ColorRect" parent="." unique_id=1562543618]
+visible = false
+custom_minimum_size = Vector2(1152, 648)
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0, 0, 0, 0.4862745)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=806375054]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 0
+offset_left = 109.0
+offset_top = 55.0
+offset_right = 1002.0
+offset_bottom = 524.0
+
+[node name="Label" type="Label" parent="CenterContainer" unique_id=728582969]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_rrdtm")
+theme_override_font_sizes/font_size = 32
+text = "Press Q/R to use flippers
+Press Left/Right click to use flippers
+Drag and drop flippers to other locations"
+
+[node name="Button" type="Button" parent="." unique_id=1130096742]
+process_mode = 3
+layout_mode = 1
+offset_left = 1118.0
+offset_top = 599.0
+offset_right = 1134.0
+offset_bottom = 630.0
+text = "?"

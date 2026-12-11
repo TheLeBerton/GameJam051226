@@ -5,6 +5,7 @@
 [ext_resource type="FontFile" uid="uid://dr6x4a5rkpk6" path="res://assets/fonts/BungeeSpice-Regular.ttf" id="2_ii8ey"]
 [ext_resource type="StyleBox" uid="uid://bfltphl3sfeie" path="res://themes/button_style.tres" id="3_gj6jv"]
 [ext_resource type="StyleBox" uid="uid://2od4bd4md2km" path="res://themes/button_style_hover.tres" id="4_clu5x"]
+[ext_resource type="Script" uid="uid://d3ujd6pimk6tu" path="res://src/main/display_level.gd" id="6_lf3aa"]
 
 [node name="MainMenu" type="Control" unique_id=672391288]
 layout_mode = 3
@@ -104,3 +105,24 @@ theme_override_styles/hover = ExtResource("4_clu5x")
 theme_override_styles/disabled = ExtResource("3_gj6jv")
 theme_override_styles/focus = ExtResource("3_gj6jv")
 text = "Exit"
+
+[node name="ChooseLevelMenu" type="BoxContainer" parent="." unique_id=1321546907]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = -27.0
+offset_right = 125.0
+offset_bottom = 27.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+vertical = true
+
+[node name="GridContainer" type="GridContainer" parent="ChooseLevelMenu" unique_id=2026128682]
+layout_mode = 2
+columns = 2
+script = ExtResource("6_lf3aa")

@@ -20,6 +20,7 @@ physics_material_override = SubResource("PhysicsMaterial_uvyak")
 script = ExtResource("1_48j1o")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=774821902]
+texture_filter = 1
 texture = ExtResource("1_u4p6r")
 script = ExtResource("1_kixw6")
 radius = 50.0

@@ -1,11 +1,11 @@
 extends Control
 
 
-@onready var _master_slider : HSlider = $VBoxContainer/MasterContainer/HSlider
-@onready var _music_slider : HSlider = $VBoxContainer/MusicContainer/HSlider
-@onready var _sfx_slider : HSlider = $VBoxContainer/SFXContainer/HSlider
+@onready var _master_slider : HSlider = $CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer/MasterSlider
+@onready var _music_slider : HSlider = $CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer/MusicSlider
+@onready var _sfx_slider : HSlider = $CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer/SFXSlider
 
-@onready var _home_button : Button = $HomeButton
+@onready var _home_button : Button = $CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HomeButton
 @onready var main_menu_path : String = "res://src/main/main_menu.tscn"
 
 # Called when the node enters the scene tree for the first time.

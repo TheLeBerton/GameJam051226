@@ -12,69 +12,93 @@ grow_vertical = 2
 script = ExtResource("1_38khj")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=220859464]
-custom_minimum_size = Vector2(1152, 648)
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.2939127, 0.51050496, 0.3130941, 1)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1342537747]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1054705954]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Label" type="Label" parent="VBoxContainer" unique_id=2015448405]
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=201635739]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer" unique_id=793929882]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer" unique_id=1342537747]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=2015448405]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "Settings"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="MasterContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=986974404]
-custom_minimum_size = Vector2(1152, 0)
+[node name="GridContainer" type="GridContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1866270893]
 layout_mode = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 16
+columns = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/MasterContainer" unique_id=1082106374]
+[node name="MasterLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=1082106374]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "Master"
+vertical_alignment = 1
 
-[node name="HSlider" type="HSlider" parent="VBoxContainer/MasterContainer" unique_id=219736534]
-custom_minimum_size = Vector2(200, 50)
+[node name="MasterSlider" type="HSlider" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=219736534]
+custom_minimum_size = Vector2(300, 32)
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
 max_value = 1.0
 step = 0.1
 
-[node name="MusicContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1298914388]
-custom_minimum_size = Vector2(1152, 0)
-layout_mode = 2
-
-[node name="Label" type="Label" parent="VBoxContainer/MusicContainer" unique_id=1135960099]
+[node name="MusicLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=1135960099]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "Music"
+vertical_alignment = 1
 
-[node name="HSlider" type="HSlider" parent="VBoxContainer/MusicContainer" unique_id=565630257]
-custom_minimum_size = Vector2(200, 50)
+[node name="MusicSlider" type="HSlider" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=565630257]
+custom_minimum_size = Vector2(300, 32)
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
 max_value = 1.0
 step = 0.1
 
-[node name="SFXContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=794198552]
-custom_minimum_size = Vector2(1152, 0)
-layout_mode = 2
-
-[node name="Label" type="Label" parent="VBoxContainer/SFXContainer" unique_id=1323827885]
+[node name="SFXLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=1323827885]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "SFX"
+vertical_alignment = 1
 
-[node name="HSlider" type="HSlider" parent="VBoxContainer/SFXContainer" unique_id=533804995]
-custom_minimum_size = Vector2(200, 50)
+[node name="SFXSlider" type="HSlider" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=533804995]
+custom_minimum_size = Vector2(300, 32)
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
 max_value = 1.0
 step = 0.1
 
-[node name="HomeButton" type="Button" parent="." unique_id=1992261814]
-layout_mode = 0
-offset_top = 189.0
-offset_right = 500.0
-offset_bottom = 239.0
+[node name="HomeButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1992261814]
+custom_minimum_size = Vector2(160, 48)
+layout_mode = 2
+size_flags_horizontal = 4
 text = "Home"

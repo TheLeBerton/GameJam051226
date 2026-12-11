@@ -6,11 +6,11 @@
 [ext_resource type="PackedScene" uid="uid://cywv8ifjyd4wa" path="res://src/flipper/player_flipper.tscn" id="4_i6666"]
 [ext_resource type="Script" uid="uid://bikod7q63p8a6" path="res://src/walls/wall_a/draw_wall_a.gd" id="5_un77g"]
 [ext_resource type="PackedScene" uid="uid://byunab2lq0ev" path="res://src/tunnel/tunnel.tscn" id="6_iwxro"]
+[ext_resource type="PackedScene" uid="uid://bheswi5t46gd3" path="res://src/bouncer/bounce_wall/bounce_wall.tscn" id="7_iwxro"]
 
 [node name="level_three" type="Node2D" unique_id=1109622888]
 
 [node name="Playfield" parent="." unique_id=1181016137 instance=ExtResource("1_qyvp2")]
-ball_exit_spot = Vector2(250, 60)
 
 [node name="LockManager" type="Node2D" parent="." unique_id=412810974]
 script = ExtResource("2_0a7t2")
@@ -24,12 +24,68 @@ metadata/_custom_type_script = "uid://ddjlsfnwpshxp"
 position = Vector2(176, 192)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=784084922]
-polygon = PackedVector2Array(144, -152, 0, 0, 0, 40, 48, 40, 56, 0, 144, -104, 168, -128, 584, -168)
+polygon = PackedVector2Array(144, -144, 0, 0, 0, 40, 48, 40, 56, 0, 168, -120, 528, -144, 584, -160)
 script = ExtResource("5_un77g")
 
-[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1529729797]
-position = Vector2(320, 384)
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D2" unique_id=1678932421]
-
 [node name="Tunnels" parent="." unique_id=1462772568 instance=ExtResource("6_iwxro")]
+position_a = Vector2(565, 19)
+position_b = Vector2(565, 350)
+
+[node name="DeathStars" type="Node2D" parent="." unique_id=1420679792]
+
+[node name="BounceWall" parent="DeathStars" unique_id=827740893 instance=ExtResource("7_iwxro")]
+position = Vector2(623.99994, 391.99997)
+rotation = 2.1851523
+
+[node name="BounceWall2" parent="DeathStars" unique_id=1989223611 instance=ExtResource("7_iwxro")]
+position = Vector2(520.00006, 392.00003)
+rotation = -2.412045
+
+[node name="BounceWall3" parent="DeathStars" unique_id=360046450 instance=ExtResource("7_iwxro")]
+position = Vector2(512, 304)
+rotation = -0.9302605
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="BounceWall4" parent="DeathStars" unique_id=1292765982 instance=ExtResource("7_iwxro")]
+position = Vector2(608, 303.99997)
+rotation = 0.63006383
+
+[node name="BounceWall5" parent="DeathStars" unique_id=663274823 instance=ExtResource("7_iwxro")]
+position = Vector2(728, 352)
+rotation = 1.7226399
+scale = Vector2(2, 2)
+
+[node name="BounceWall6" parent="DeathStars" unique_id=1944813308 instance=ExtResource("7_iwxro")]
+position = Vector2(656, 463.99997)
+rotation = 2.6598818
+scale = Vector2(2, 2)
+
+[node name="BounceWall7" parent="DeathStars" unique_id=864624230 instance=ExtResource("7_iwxro")]
+position = Vector2(512.00006, 472.00003)
+rotation = -2.804744
+scale = Vector2(2, 2)
+
+[node name="BounceWall8" parent="DeathStars" unique_id=1411910113 instance=ExtResource("7_iwxro")]
+position = Vector2(512.00006, 472.00003)
+rotation = -2.804744
+scale = Vector2(2, 2)
+
+[node name="BounceWall9" parent="DeathStars" unique_id=497690632 instance=ExtResource("7_iwxro")]
+position = Vector2(640, 240.00002)
+rotation = -5.8922315
+scale = Vector2(2, 2)
+
+[node name="BounceWall10" parent="DeathStars" unique_id=1091382547 instance=ExtResource("7_iwxro")]
+position = Vector2(479.99997, 231.99998)
+rotation = -0.5846853
+scale = Vector2(2, 2)
+
+[node name="BounceWall11" parent="DeathStars" unique_id=891487378 instance=ExtResource("7_iwxro")]
+position = Vector2(384.00003, 304.00003)
+rotation = -1.0541788
+scale = Vector2(1.2, 1.2)
+
+[node name="BounceWall12" parent="DeathStars" unique_id=1874506531 instance=ExtResource("7_iwxro")]
+position = Vector2(392.00003, 440)
+rotation = -2.3038347
+scale = Vector2(1.2, 1.2)

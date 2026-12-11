@@ -70,12 +70,12 @@ script = ExtResource("7_mx0ju")
 position = Vector2(49, -24)
 shape = SubResource("RectangleShape2D_mx0ju")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=201255963]
+[node name="EnemyGoal" type="Area2D" parent="." unique_id=201255963]
 script = ExtResource("7_mx0ju")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2138705707]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyGoal" unique_id=2138705707]
 position = Vector2(1273.25, 324)
 shape = SubResource("RectangleShape2D_okqx6")
 
 [connection signal="body_entered" from="PlayerGoal" to="PlayerGoal" method="_on_body_entered"]
-[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
+[connection signal="body_entered" from="EnemyGoal" to="EnemyGoal" method="_on_body_entered"]

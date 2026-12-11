@@ -14,4 +14,5 @@ func _on_body_entered(body: Node2D) -> void:
 		return 
 	
 	body.queue_free()
+	ScoreManager.add_points(body.last_team, 50) 
 	playfield.launch_ball()

@@ -11,11 +11,16 @@ var _settings_scene : PackedScene = preload("res://src/settings/settings.tscn")
 func _ready() -> void:
 	SettingsManager.load_settings()
 	var start_button : Button = $VBoxContainer/VBoxContainer/StartButton
+	_choose_level_menu.setup(_on_level_selected)
 	_choose_level_menu.visible = false
 	start_button.pressed.connect(_on_start_button_pressed)
 	_settings_button.connect("button_down", _settings_button_pressed)
 	_exit_button.connect("button_down", _exit_game)
 
+func show_core_menu()-> void : 
+	_choose_level_menu.visible = false
+	_core_menu.visible = true
+	
 func _exit_game() -> void:
 	get_tree().quit()
 	# What to do for web, garder le freeze or close window
@@ -23,7 +28,7 @@ func _exit_game() -> void:
 
 func _on_start_button_pressed() -> void :
 	_core_menu.visible = false
-	_choose_level_menu.show_up(_on_level_selected)
+	_choose_level_menu.show_up()
 
 func _on_level_selected(_level : String)-> void :
 	print(SettingsManager.level_unlocked[_level]) 

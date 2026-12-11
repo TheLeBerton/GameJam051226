@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://cp4sqgufmj5nm" path="res://src/slingshot/sprite.gd" id="2_oi5fo"]
 [ext_resource type="AudioStream" uid="uid://bkvdegrw45ktp" path="res://assets/sounds/elastic.wav" id="3_w8cbk"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_oi5fo"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w8cbk"]
 size = Vector2(100, 5)
 
 [node name="Slingshot" type="Area2D" unique_id=1380338568]
@@ -14,7 +14,8 @@ script = ExtResource("1_ijcun")
 script = ExtResource("2_oi5fo")
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=1027358057]
-shape = SubResource("RectangleShape2D_oi5fo")
+shape = SubResource("RectangleShape2D_w8cbk")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=260456570]
 stream = ExtResource("3_w8cbk")
+bus = &"SFX"

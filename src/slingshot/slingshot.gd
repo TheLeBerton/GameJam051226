@@ -1,6 +1,7 @@
 @tool
 extends Area2D
 
+@export var points : int = 50
 @export var color : Color = Color.SANDY_BROWN:
 	set(value):
 		color = value

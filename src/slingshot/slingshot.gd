@@ -45,7 +45,6 @@ var _tween : Tween
 
 # copie-colle et modifie du code que dans core_mega_bounce.gd
 func _bounce_that_ball(body: Node2D) -> void:
-	print("IN HERE")
 	if not (body is Ball):
 		return
 

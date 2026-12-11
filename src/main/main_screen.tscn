@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b2qrfkec1svoo" path="res://src/main/main_screen.gd" id="1_gx80m"]
 [ext_resource type="PackedScene" uid="uid://cdxkddlerifga" path="res://src/help_screen/control.tscn" id="5_s0h07"]
+[ext_resource type="PackedScene" uid="uid://dc5tainy1hnsp" path="res://src/main/pause.tscn" id="6_gx80m"]
 [ext_resource type="Script" uid="uid://bpq6h7d37ea5g" path="res://src/main/game_finished_control.gd" id="8_76t5m"]
 [ext_resource type="FontFile" uid="uid://gjwe0otrksrb" path="res://assets/fonts/Oi-Regular.ttf" id="9_lx2fe"]
 [ext_resource type="PackedScene" uid="uid://crn1w8tkcflo2" path="res://src/main/player_score_ui.tscn" id="9_rstpf"]
@@ -119,5 +120,12 @@ text = "Home"
 [node name="Control" parent="." unique_id=869523027 instance=ExtResource("9_rstpf")]
 z_index = 1
 
-[node name="Control2" parent="." unique_id=323741917 instance=ExtResource("5_s0h07")]
+[node name="Help" parent="." unique_id=323741917 instance=ExtResource("5_s0h07")]
 process_mode = 3
+
+[node name="Pause" parent="." unique_id=1610613304 instance=ExtResource("6_gx80m")]
+process_mode = 3
+z_index = 4
+anchors_preset = -1
+offset_right = 1152.0
+offset_bottom = 648.0

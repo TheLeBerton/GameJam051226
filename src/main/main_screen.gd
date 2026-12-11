@@ -2,6 +2,7 @@ extends Node2D
 
 @onready var game_finished_control : Control = $GameFinishedControl
 @onready var main_menu_path : String = "res://src/main/main_menu.tscn"
+@onready var pause_control : Control = $Pause
 
 var actual_level : int = -1
 var actual_level_node : Node2D = null
@@ -15,6 +16,8 @@ func _ready() -> void:
 	game_finished_control.connect("next_level_requested", _next_level)
 	game_finished_control.connect("restart_requested", _restart_level)
 	game_finished_control.connect("home_requested", _go_home)
+	pause_control.connect("home_requested", _go_home)
+	pause_control.connect("settings_requested", _open_settings)
 
 func _next_level() -> void:
 	actual_level += 1
@@ -40,4 +43,9 @@ func _go_home() -> void:
 	ScoreManager.reset()
 	get_tree().paused = false
 	get_tree().change_scene_to_file(main_menu_path)
-	
+
+var _settings_scene_path : String = "res://src/settings/settings.tscn"
+
+func _open_settings() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file(_settings_scene_path)

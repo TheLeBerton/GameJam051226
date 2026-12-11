@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://dc5tainy1hnsp"]
+
+[ext_resource type="Script" uid="uid://de2vjpmon2mft" path="res://src/main/pause.gd" id="1_3i6hj"]
+[ext_resource type="StyleBox" uid="uid://bfltphl3sfeie" path="res://themes/button_style.tres" id="1_nl5vt"]
+[ext_resource type="StyleBox" uid="uid://2od4bd4md2km" path="res://themes/button_style_hover.tres" id="2_3i6hj"]
+
+[node name="Pause" type="Control" unique_id=1610613304]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3i6hj")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=734218487]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=1535323970]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer" unique_id=711325879]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer" unique_id=24126858]
+layout_mode = 2
+
+[node name="Settings" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1998658644]
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+theme_override_styles/normal = ExtResource("1_nl5vt")
+theme_override_styles/pressed = ExtResource("1_nl5vt")
+theme_override_styles/hover = ExtResource("2_3i6hj")
+theme_override_styles/disabled = ExtResource("1_nl5vt")
+theme_override_styles/focus = ExtResource("1_nl5vt")
+text = "Settings
+"
+
+[node name="Button" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=183338237]
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+theme_override_styles/normal = ExtResource("1_nl5vt")
+theme_override_styles/pressed = ExtResource("1_nl5vt")
+theme_override_styles/hover = ExtResource("2_3i6hj")
+theme_override_styles/disabled = ExtResource("1_nl5vt")
+theme_override_styles/focus = ExtResource("1_nl5vt")
+text = "Go Home"

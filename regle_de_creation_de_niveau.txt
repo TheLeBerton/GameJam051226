@@ -1,2 +1,7 @@
+Si la balle traverse parfois les murs ou les flippers quand elle va vite,
+passe Continuous CD sur Cast Ray dans l'inspecteur de ball.tscn.
+Godot vérifie alors aussi les collisions entre deux positions.
+
+
 # les verrous initiales seront toujours gauche -> premier verrous dans l'arbre de node 
 droite -> deuxieme 

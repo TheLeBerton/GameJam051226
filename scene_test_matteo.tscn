@@ -1,25 +1,24 @@
 [gd_scene format=3 uid="uid://dk7qbp3s4t20b"]
 
-[ext_resource type="PackedScene" uid="uid://bu44g42qoiwxi" path="res://src/flipper_lock/flipper_lock.tscn" id="1_oqoec"]
-[ext_resource type="Script" uid="uid://ddjlsfnwpshxp" path="res://lock_manager.gd" id="3_6v5sk"]
-[ext_resource type="PackedScene" uid="uid://cywv8ifjyd4wa" path="res://src/flipper/player_flipper.tscn" id="3_k8rpb"]
+[ext_resource type="Script" uid="uid://bpk6y2anw3ncr" path="res://abstract_level.gd" id="1_j6d1k"]
+[ext_resource type="PackedScene" uid="uid://874vjaykcf2n" path="res://src/playfield/playfield.tscn" id="2_5e2ic"]
+[ext_resource type="PackedScene" uid="uid://bu44g42qoiwxi" path="res://src/flipper_lock/flipper_lock.tscn" id="3_ig1ns"]
+[ext_resource type="Script" uid="uid://ddjlsfnwpshxp" path="res://lock_manager.gd" id="4_pmgoc"]
+[ext_resource type="PackedScene" uid="uid://cywv8ifjyd4wa" path="res://src/flipper/player_flipper.tscn" id="5_rvnx6"]
 
-[node name="Test" type="Node2D" unique_id=1560195125]
+[node name="MinimalLevel" type="Node2D" unique_id=1560195125]
+script = ExtResource("1_j6d1k")
 
-[node name="Node2D" parent="." unique_id=947622109 instance=ExtResource("1_oqoec")]
-position = Vector2(127, 205)
+[node name="Playfield" parent="." unique_id=1181016137 instance=ExtResource("2_5e2ic")]
 
-[node name="Node2D2" parent="." unique_id=1367487792 instance=ExtResource("1_oqoec")]
+[node name="FlipperLeft" parent="." unique_id=1367487792 instance=ExtResource("3_ig1ns")]
 position = Vector2(403, 87)
 
-[node name="Node2D3" parent="." unique_id=247886766 instance=ExtResource("1_oqoec")]
+[node name="FlipperRight" parent="." unique_id=247886766 instance=ExtResource("3_ig1ns")]
 position = Vector2(483, 334)
 side = 1
 
-[node name="Node2D4" parent="." unique_id=441883688 instance=ExtResource("1_oqoec")]
-position = Vector2(184, 349)
-
 [node name="LockManager" type="Node2D" parent="." unique_id=1383555979]
-script = ExtResource("3_6v5sk")
+script = ExtResource("4_pmgoc")
 
-[node name="PlayerFlipper" parent="." unique_id=730178459 instance=ExtResource("3_k8rpb")]
+[node name="PlayerFlipper" parent="." unique_id=730178459 instance=ExtResource("5_rvnx6")]

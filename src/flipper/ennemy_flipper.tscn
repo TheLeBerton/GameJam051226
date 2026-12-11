@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://dtjgf0sbfjubq" path="res://src/flipper/detection_component.gd" id="3_rhp7f"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qo28a"]
-radius = 70.515015
+radius = 64.045044
 height = 342.0
 
 [node name="EnnemyFlippers" type="Node" unique_id=585256097 node_paths=PackedStringArray("detection_component")]
@@ -25,7 +25,7 @@ length_ratio = 0.18000000000000002
 team = "ai"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=794555888]
-position = Vector2(1081.485, 321)
+position = Vector2(1088.955, 321)
 script = ExtResource("3_rhp7f")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2145755143]

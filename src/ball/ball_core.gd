@@ -1,6 +1,7 @@
 extends RigidBody2D
 class_name Ball
 
+@export var max_speed := 1100.0
 @onready var new_position: Vector2 = Vector2.ZERO
 @onready var waiting_for_teleport: bool = false
 @onready var last_team: String = ""
@@ -21,9 +22,14 @@ func teleport(pos: Vector2) -> void:
 	waiting_for_teleport = true
 	
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
-	if not waiting_for_teleport:
-		return
-	state.transform.origin = new_position
-	state.linear_velocity = Vector2.ZERO
-	set_deferred('freeze', true)
-	waiting_for_teleport = false
+	if waiting_for_teleport:
+		state.transform.origin = new_position
+		state.linear_velocity = Vector2.ZERO
+		set_deferred('freeze', true)
+		waiting_for_teleport = false
+	print(linear_velocity.length())
+	state.linear_velocity = state.linear_velocity.limit_length(max_speed)
+
+func freeze_ball()-> void : 
+	freeze_mode = RigidBody2D.FREEZE_MODE_KINEMATIC
+	freeze = true

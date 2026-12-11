@@ -24,6 +24,7 @@ func _next_level() -> void:
 	
 	SettingsManager.level_unlocked[str(actual_level)][0] = true
 	SettingsManager.selected_level = SettingsManager.level_unlocked[str(actual_level)][1]
+	SettingsManager.save_settings()
 	var next_level = SettingsManager.selected_level.instantiate()
 	add_child(next_level)
 	print("Next level here")

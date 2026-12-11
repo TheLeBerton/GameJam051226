@@ -11,7 +11,7 @@ var settings := {
 
 var level_unlocked := {
 	"1" : [true, preload("res://src/levels/level_one/level_one.tscn")],
-	"2" : [true, preload("res://src/levels/level_two/level_two.tscn")],
+	"2" : [false, preload("res://src/levels/level_two/level_two.tscn")],
 }
 var selected_level : PackedScene  = null
 var selected_level_int : int = -1
@@ -40,7 +40,7 @@ func save_settings():
 		config_file.set_value("settings", key, settings[key])
 	
 	for key in level_unlocked : 
-		config_file.set_value("level_unlocked", key, level_unlocked[key][0]) 
+		config_file.set_value("level_unlocked", key, level_unlocked[key]) 
 		
 	config_file.save(SETTINGS_PATH)
 	

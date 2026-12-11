@@ -34,4 +34,5 @@ func fire(ball : Ball) -> void :
 func _release(ball : Ball) -> void :
 	ball.z_index += 1
 	ball.freeze = false
+	ball.freeze_mode = RigidBody2D.FREEZE_MODE_STATIC
 	ball.linear_velocity = Vector2.RIGHT.rotated(global_rotation) * launch_speed

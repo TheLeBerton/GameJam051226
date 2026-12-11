@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://b86scasxpr5yp"]
+
+[ext_resource type="PackedScene" uid="uid://874vjaykcf2n" path="res://src/playfield/playfield.tscn" id="1_t54vc"]
+[ext_resource type="Script" uid="uid://ddjlsfnwpshxp" path="res://lock_manager.gd" id="2_x002i"]
+[ext_resource type="PackedScene" uid="uid://dwivlcl01822e" path="res://src/flipper/ennemy_flipper.tscn" id="3_7q8xs"]
+[ext_resource type="PackedScene" uid="uid://cywv8ifjyd4wa" path="res://src/flipper/player_flipper.tscn" id="4_wv3bd"]
+[ext_resource type="PackedScene" uid="uid://bheswi5t46gd3" path="res://src/bouncer/bounce_wall/bounce_wall.tscn" id="5_7q8xs"]
+[ext_resource type="PackedScene" uid="uid://bmmialelbp3us" path="res://src/walls/wall_a/wall_a.tscn" id="6_11sau"]
+[ext_resource type="PackedScene" uid="uid://cry4glbkxpd77" path="res://src/bouncer/megabounce/mega_bounce.tscn" id="7_byv5n"]
+[ext_resource type="PackedScene" uid="uid://c5bev8p07o7hx" path="res://src/bouncer/bouncybounce/bouncy_bounce.tscn" id="8_byv5n"]
+[ext_resource type="PackedScene" uid="uid://dnnajc275leqs" path="res://src/saucer/saucer.tscn" id="9_uxi66"]
+[ext_resource type="PackedScene" uid="uid://byunab2lq0ev" path="res://src/tunnel/tunnel.tscn" id="10_36m1j"]
+
+[node name="LevelTwo" type="Node2D" unique_id=1982588912]
+
+[node name="Playfield" parent="." unique_id=1181016137 instance=ExtResource("1_t54vc")]
+ball_exit_spot = Vector2(250, 60)
+
+[node name="LockManager" type="Node2D" parent="." unique_id=778051968]
+script = ExtResource("2_x002i")
+metadata/_custom_type_script = "uid://ddjlsfnwpshxp"
+
+[node name="EnnemyFlippers" parent="." unique_id=585256097 instance=ExtResource("3_7q8xs")]
+
+[node name="PlayerFlipper" parent="." unique_id=730178459 instance=ExtResource("4_wv3bd")]
+
+[node name="Tunnels" parent="." unique_id=1462772568 instance=ExtResource("10_36m1j")]
+points = 50
+position_a = Vector2(610, 327)
+position_b = Vector2(960, 450)
+direction_b = Vector2(1, 0.05)
+
+[node name="WallA" parent="." unique_id=1339007265 instance=ExtResource("6_11sau")]
+position = Vector2(439, 500)
+scale = Vector2(2, 2)
+
+[node name="WinningWall" type="Node2D" parent="." unique_id=1728742406]
+
+[node name="BounceWall" parent="WinningWall" unique_id=827740893 instance=ExtResource("5_7q8xs")]
+position = Vector2(271, 213)
+rotation = -1.998402
+scale = Vector2(3.0000002, 3.0000002)
+
+[node name="MegaBounce2" parent="WinningWall" unique_id=2138496116 instance=ExtResource("7_byv5n")]
+position = Vector2(359, 83)
+scale = Vector2(1.0000001, 1.0000001)
+major = 20
+minor = 20
+
+[node name="MegaBounce3" parent="WinningWall" unique_id=1726298858 instance=ExtResource("7_byv5n")]
+position = Vector2(298, 134)
+scale = Vector2(1.0000001, 1.0000001)
+major = 20
+minor = 20
+
+[node name="MegaBounce4" parent="WinningWall" unique_id=900102134 instance=ExtResource("7_byv5n")]
+position = Vector2(357, 142)
+scale = Vector2(1.0000002, 1.0000002)
+major = 20
+minor = 20
+
+[node name="MegaBounce5" parent="WinningWall" unique_id=30234512 instance=ExtResource("7_byv5n")]
+position = Vector2(185, 58)
+scale = Vector2(1.0000002, 1.0000002)
+major = 20
+minor = 20
+
+[node name="MegaBounce6" parent="WinningWall" unique_id=124171787 instance=ExtResource("7_byv5n")]
+position = Vector2(335, 30)
+scale = Vector2(1.0000001, 1.0000001)
+major = 20
+minor = 20
+
+[node name="MegaBounce7" parent="WinningWall" unique_id=1365115700 instance=ExtResource("7_byv5n")]
+position = Vector2(250, 106)
+scale = Vector2(1.0000002, 1.0000002)
+major = 20
+minor = 20
+
+[node name="BouncyBounce" parent="." unique_id=1187240328 instance=ExtResource("8_byv5n")]
+position = Vector2(488, 80)
+scale = Vector2(0.5, 0.5)
+
+[node name="BouncyBounce2" parent="." unique_id=832411158 instance=ExtResource("8_byv5n")]
+position = Vector2(422, 176)
+scale = Vector2(0.5, 0.5)
+
+[node name="BouncyBounce3" parent="." unique_id=354645504 instance=ExtResource("8_byv5n")]
+position = Vector2(544, 169)
+scale = Vector2(0.5, 0.5)
+
+[node name="Saucer" parent="." unique_id=1616136814 instance=ExtResource("9_uxi66")]
+position = Vector2(650, 419)
+direction = Vector2(0, 1)
+
+[node name="BounceWall" parent="." unique_id=149257526 instance=ExtResource("5_7q8xs")]
+position = Vector2(702, 595.00006)
+scale = Vector2(3.0000002, 3.0000002)
+
+[node name="BounceWall2" parent="." unique_id=193475309 instance=ExtResource("5_7q8xs")]
+position = Vector2(831, 392)
+rotation = 1.5707964
+scale = Vector2(3.0000002, 3.0000002)
+
+[node name="BounceWall3" parent="." unique_id=652979634 instance=ExtResource("5_7q8xs")]
+position = Vector2(835, 185.99998)
+rotation = 1.5707964
+scale = Vector2(3.0000002, 3.0000002)
+
+[node name="BounceWall4" parent="." unique_id=197221874 instance=ExtResource("5_7q8xs")]
+position = Vector2(696, 17.00003)
+rotation = 3.1415927
+scale = Vector2(3.0000002, 3.0000002)

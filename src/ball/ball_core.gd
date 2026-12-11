@@ -27,7 +27,7 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 		state.linear_velocity = Vector2.ZERO
 		set_deferred('freeze', true)
 		waiting_for_teleport = false
-	print(linear_velocity.length())
+	#print(linear_velocity.length())
 	state.linear_velocity = state.linear_velocity.limit_length(max_speed)
 
 func freeze_ball()-> void : 

@@ -28,7 +28,7 @@ position = Vector2(576, 100)
 direction = Vector2(-1, 0)
 
 [node name="Tunnels" parent="." unique_id=1462772568 instance=ExtResource("4_dls5c")]
-position_a = Vector2(381, 325)
+position_a = Vector2(50, 325)
 position_b = Vector2(575, 550)
 direction_b = Vector2(-0.3, -1)
 

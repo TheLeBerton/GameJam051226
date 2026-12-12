@@ -217,3 +217,15 @@ scale = Vector2(0.8, 0.8)
 stream = ExtResource("11_y8vlk")
 autoplay = true
 bus = &"Music"
+
+[node name="BouncyBounce12" parent="." unique_id=1441007162 instance=ExtResource("7_ymet3")]
+position = Vector2(560, 16.000002)
+scale = Vector2(0.2, 0.2)
+
+[node name="BouncyBounce13" parent="." unique_id=1365180328 instance=ExtResource("7_ymet3")]
+position = Vector2(656, 16)
+scale = Vector2(0.2, 0.2)
+
+[node name="BouncyBounce14" parent="." unique_id=982282809 instance=ExtResource("7_ymet3")]
+position = Vector2(760, 16)
+scale = Vector2(0.2, 0.2)

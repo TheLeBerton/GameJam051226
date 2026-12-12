@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://dgeuwm2pm3pox" path="res://assets/ball.png" id="2_0qq1y"]
 [ext_resource type="Script" uid="uid://niwr6hpxunlc" path="res://src/ball/draw_ball.gd" id="2_6xd6y"]
 [ext_resource type="Script" uid="uid://cylbayhe65i8d" path="res://src/ball/ball_collisionshape.gd" id="3_0p2w7"]
+[ext_resource type="Script" uid="uid://dnual8q7jvsf3" path="res://src/ball/ball_score_animation.gd" id="5_mp1yg"]
+[ext_resource type="FontFile" uid="uid://dr6x4a5rkpk6" path="res://assets/fonts/BungeeSpice-Regular.ttf" id="6_afvhd"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_sjiej"]
 friction = 0.2
@@ -29,3 +31,21 @@ script = ExtResource("2_6xd6y")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=510599434]
 shape = SubResource("CircleShape2D_w0p2i")
 script = ExtResource("3_0p2w7")
+
+[node name="ScoreAnimComponent" type="Control" parent="." unique_id=894048927]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+grow_horizontal = 0
+script = ExtResource("5_mp1yg")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="ScoreAnimComponent" unique_id=716704321]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 24.0
+theme_override_fonts/normal_font = ExtResource("6_afvhd")
+theme_override_font_sizes/normal_font_size = 14
+bbcode_enabled = true
+text = "+100"
+fit_content = true

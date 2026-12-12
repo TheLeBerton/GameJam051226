@@ -5,6 +5,7 @@ class_name Ball
 @onready var new_position: Vector2 = Vector2.ZERO
 @onready var waiting_for_teleport: bool = false
 @onready var last_team: String = ""
+@onready var score_anim_component := $ScoreAnimComponent
 
 func _ready() -> void :
 	print("yolo")
@@ -14,8 +15,9 @@ func _bind_last_team(body: Node2D) -> void:
 	if ("team" in body):
 		last_team = body.team
 	
-	if ("points" in body):
+	elif ("points" in body):
 		ScoreManager.add_points(last_team, body.points)
+		score_anim_component.show_score(body.points, last_team == "player")
 
 func teleport(pos: Vector2) -> void:
 	new_position = pos

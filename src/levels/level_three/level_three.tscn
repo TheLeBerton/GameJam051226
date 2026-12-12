@@ -173,5 +173,3 @@ scale = Vector2(0.2, 0.2)
 
 [node name="BouncyBounce12" parent="." unique_id=1136263354 instance=ExtResource("10_ui1wb")]
 position = Vector2(896, 176)
-
-[editable path="Playfield"]

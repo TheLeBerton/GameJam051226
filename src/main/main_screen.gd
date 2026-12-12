@@ -37,6 +37,7 @@ func _next_level() -> void:
 func _restart_level() -> void:
 	ScoreManager.reset()
 	get_tree().paused = false
+	game_finished_control.visible = false
 	#get_tree().reload_current_scene()
 
 func _go_home() -> void:

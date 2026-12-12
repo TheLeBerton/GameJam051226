@@ -29,7 +29,7 @@ script = ExtResource("1_o20o0")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="PlayGroundBody" unique_id=1530369596]
 build_mode = 1
-polygon = PackedVector2Array(216, 744, 1136, 712, 1152, 648, 192, 648)
+polygon = PackedVector2Array(0, 0, 1152, 0, 1152, 648, 0, 648)
 script = ExtResource("2_dgj6q")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayGroundBody" unique_id=687243622]
@@ -48,19 +48,34 @@ color = Color(0.34901962, 0.13333334, 0.15294118, 1)
 script = ExtResource("3_w16qn")
 corner_scene = ExtResource("4_mx0ju")
 
-[node name="FlipperLockLeft" parent="." unique_id=947622109 instance=ExtResource("5_dgj6q")]
-position = Vector2(8, 202)
-rotation = 1.5707964
-
-[node name="FlipperLockRight" parent="." unique_id=899461737 instance=ExtResource("5_dgj6q")]
-position = Vector2(8, 446)
-rotation = -1.5707964
-side = 1
-
 [node name="MegaBounce" parent="." unique_id=2138496116 instance=ExtResource("6_w16qn")]
 position = Vector2(576, 647)
 major = 390
 minor = 30
+
+[node name="PlayerLock" type="Node2D" parent="." unique_id=2131756296]
+
+[node name="FlipperLockLeft" parent="PlayerLock" unique_id=947622109 instance=ExtResource("5_dgj6q")]
+position = Vector2(8, 202)
+rotation = 1.5707964
+
+[node name="FlipperLockRight" parent="PlayerLock" unique_id=899461737 instance=ExtResource("5_dgj6q")]
+position = Vector2(8, 446)
+rotation = -1.5707964
+side = 1
+
+[node name="EnemyLock" type="Node2D" parent="." unique_id=781525944]
+
+[node name="FlipperLockLeft" parent="EnemyLock" unique_id=1729113181 instance=ExtResource("5_dgj6q")]
+position = Vector2(1144, 448)
+rotation = -1.5707964
+side = 1
+team = 1
+
+[node name="FlipperLockRight" parent="EnemyLock" unique_id=1881585821 instance=ExtResource("5_dgj6q")]
+position = Vector2(1144, 200)
+rotation = 1.5707964
+team = 1
 
 [node name="PlayerGoal" type="Area2D" parent="." unique_id=1467695476]
 position = Vector2(-160, 344)

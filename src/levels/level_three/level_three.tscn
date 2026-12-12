@@ -19,7 +19,9 @@
 script = ExtResource("2_0a7t2")
 metadata/_custom_type_script = "uid://ddjlsfnwpshxp"
 
-[node name="EnnemyFlippers" parent="." unique_id=585256097 instance=ExtResource("3_jiwff")]
+[node name="EnnemyFlippers" parent="." unique_id=585256097 node_paths=PackedStringArray("lock_left", "lock_right") instance=ExtResource("3_jiwff")]
+lock_left = NodePath("../Playfield/EnemyLock/FlipperLockLeft")
+lock_right = NodePath("../Playfield/EnemyLock/FlipperLockRight")
 
 [node name="PlayerFlipper" parent="." unique_id=730178459 instance=ExtResource("4_i6666")]
 
@@ -42,7 +44,7 @@ size = Vector2(180, 6)
 
 [node name="Slingshot3" parent="StaticBody2D" unique_id=1976797575 instance=ExtResource("6_7q0y5")]
 position = Vector2(248, -192)
-size = Vector2(180, 8)
+size = Vector2(180, 9)
 
 [node name="Tunnels" parent="." unique_id=1462772568 instance=ExtResource("6_iwxro")]
 position_a = Vector2(565, 19)
@@ -168,3 +170,8 @@ scale = Vector2(0.2, 0.2)
 [node name="BouncyBounce5" parent="." unique_id=854412410 instance=ExtResource("10_ui1wb")]
 position = Vector2(320, 416)
 scale = Vector2(0.2, 0.2)
+
+[node name="BouncyBounce12" parent="." unique_id=1136263354 instance=ExtResource("10_ui1wb")]
+position = Vector2(896, 176)
+
+[editable path="Playfield"]

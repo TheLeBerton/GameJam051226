@@ -1,7 +1,7 @@
 extends Node2D
 class_name FlipperLock
 enum Side {LEFT, RIGHT}
-
+enum Team {PLAYER, AI}
 signal clicked(lock : FlipperLock)
 
 var flipper : Flipper = null 
@@ -9,6 +9,7 @@ var flipper : Flipper = null
 	set(value) : 
 		side = value 
 		_redraw()
+@export var team := Team.PLAYER
 
 @onready var _sprite : Sprite2D = $Sprite2D
 @onready var _detection : LockDetectionComponent = $DetectionComponent

@@ -21,7 +21,9 @@ script = ExtResource("1_gln1t")
 script = ExtResource("3_bc5gj")
 metadata/_custom_type_script = "uid://ddjlsfnwpshxp"
 
-[node name="EnnemyFlippers" parent="." unique_id=585256097 instance=ExtResource("4_qhb0o")]
+[node name="EnnemyFlippers" parent="." unique_id=585256097 node_paths=PackedStringArray("lock_left", "lock_right") instance=ExtResource("4_qhb0o")]
+lock_left = NodePath("../Playfield/EnemyLock/FlipperLockLeft")
+lock_right = NodePath("../Playfield/EnemyLock/FlipperLockRight")
 
 [node name="PlayerFlipper" parent="." unique_id=730178459 instance=ExtResource("5_gjbjm")]
 

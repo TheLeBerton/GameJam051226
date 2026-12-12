@@ -6,10 +6,14 @@ class_name CoreEnemy
 
 @onready var flipper_right : RigidBody2D = $Flipper
 @onready var flipper_left : RigidBody2D = $Flipper2
-@onready var flipper_left_rotation := flipper_left.rotation
-@onready var flipper_right_rotation := flipper_right.rotation
-@onready var flipper_left_global_position := flipper_left.global_position
-@onready var flipper_right_global_position := flipper_right.global_position
+
+var flipper_left_rotation = null
+var flipper_right_rotation = null
+var flipper_left_global_position = null
+var flipper_right_global_position = null
+
+@export var lock_left : FlipperLock
+@export var lock_right : FlipperLock
 
 var left_anim : Tween
 var right_anim : Tween
@@ -18,6 +22,15 @@ var balls_in_range := {}
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	if lock_left and lock_right : 
+		flipper_left.place_on(lock_left)
+		flipper_right.place_on(lock_right)
+		
+		flipper_left_rotation = flipper_left.rotation
+		flipper_right_rotation = flipper_right.rotation
+		flipper_left_global_position = flipper_left.global_position
+		flipper_right_global_position = flipper_right.global_position
+		
 	if detection_component : 
 		detection_component.detected_in.connect(ball_in_range)
 		detection_component.detected_out.connect(ball_out_range)
@@ -28,6 +41,7 @@ func _process(_delta: float) -> void:
 		var nearest = wich_flipper_is_nearest(balls_in_range.keys()[0])
 		flip(nearest[0], nearest[1], nearest[2], nearest[3])
 		
+
 
 func wich_flipper_is_nearest(ball : Node2D) -> Array:
 	var ball_pos = ball.global_position

@@ -2,6 +2,9 @@
 extends RigidBody2D
 class_name Flipper
 
+var lock : FlipperLock = null
+
+
 @export_range(0.01, 1.0) var length_ratio := 0.15 :
 	set(value) :
 		length_ratio = value
@@ -17,6 +20,7 @@ class_name Flipper
 @export var color := Color.BLACK
 @export var team := "player"
 
+		
 func _screen_size() -> Vector2:
 	if Engine.is_editor_hint():
 		return Vector2(
@@ -33,6 +37,14 @@ func get_point() -> PackedVector2Array :
 		Vector2(0, max_width / 2)
 	])
 	
+func place_on(new_lock : FlipperLock) -> void : 
+	if lock and lock != new_lock : 
+		lock.flipper = null
+	lock = new_lock
+	lock.flipper = self
+	global_position = lock.global_position
+	global_rotation = lock.global_rotation
+		
 func flip(flipper : RigidBody2D, rest : float, angle : float, current : Tween) -> Tween :
 	if current :
 		current.kill()

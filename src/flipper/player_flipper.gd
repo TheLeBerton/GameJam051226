@@ -2,7 +2,6 @@
 extends Flipper
 class_name PlayerFlipper
 
-var lock : FlipperLock = null
 var rest_rotation := 0.0
 var anim : Tween
 var dragging := false
@@ -14,16 +13,11 @@ func _enter_tree() -> void:
 	if not Engine.is_editor_hint(): 
 		add_to_group("player_flippers")
 
-func place_on(new_lock : FlipperLock) -> void : 
+func place_on(new_lock : FlipperLock) -> void :
 	if anim : 
 		anim.kill()
-	if lock and lock != new_lock : 
-		lock.flipper = null
-	lock = new_lock
-	lock.flipper = self
-	global_position = lock.global_position
-	global_rotation = lock.global_rotation
-	rest_rotation = rotation 
+	super.place_on(new_lock)
+	rest_rotation = rotation
 	
 func do_flip() -> void :
 	if lock and not dragging : 

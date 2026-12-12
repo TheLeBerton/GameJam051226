@@ -16,6 +16,7 @@ detection_component = NodePath("Area2D")
 position = Vector2(1147.0001, 194.00002)
 rotation = 1.5707964
 length_ratio = 0.18000000000000002
+min_width = 6.0
 color = Color(0.7943986, 3.3450872e-06, 3.85046e-07, 1)
 team = "ai"
 
@@ -23,6 +24,7 @@ team = "ai"
 position = Vector2(1147, 453)
 rotation = -1.5707964
 length_ratio = 0.18000000000000002
+min_width = 6.0
 color = Color(0.79607844, 0, 0, 1)
 team = "ai"
 

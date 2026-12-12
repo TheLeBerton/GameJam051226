@@ -205,7 +205,7 @@ force = 400.0
 [node name="Slingshot12" parent="." unique_id=449467588 instance=ExtResource("9_dpwhx")]
 position = Vector2(872, 536.00006)
 rotation = 0.5934119
-size = Vector2(180, 6)
+size = Vector2(175, 8)
 force = 400.0
 
 [node name="BouncyBounce11" parent="." unique_id=1566967048 instance=ExtResource("7_ymet3")]

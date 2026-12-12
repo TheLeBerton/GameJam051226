@@ -9,14 +9,8 @@ func _ready() -> void:
 	connect("body_exited", entity_out_detected)
 
 func entity_detected(entity : Node2D) -> void : 
-	print("trigger3")
 	emit_signal("detected_in", entity)
 	
 func entity_out_detected(entity : Node2D) -> void : 
-	print("trigger2")
 	emit_signal("detected_out", entity)
 	
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass

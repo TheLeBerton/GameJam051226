@@ -42,7 +42,7 @@ shape = SubResource("SegmentShape2D_qo28a")
 offset_right = 1152.0
 offset_bottom = 648.0
 mouse_filter = 2
-color = Color(0, 0, 0, 1)
+color = Color(0, 0, 0, 0.7764706)
 
 [node name="Corners" type="Node" parent="." unique_id=1626220815]
 script = ExtResource("3_w16qn")

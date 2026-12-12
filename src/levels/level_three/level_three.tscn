@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://bheswi5t46gd3" path="res://src/bouncer/bounce_wall/bounce_wall.tscn" id="7_iwxro"]
 [ext_resource type="PackedScene" uid="uid://dnnajc275leqs" path="res://src/saucer/saucer.tscn" id="9_mls6l"]
 [ext_resource type="PackedScene" uid="uid://c5bev8p07o7hx" path="res://src/bouncer/bouncybounce/bouncy_bounce.tscn" id="10_ui1wb"]
+[ext_resource type="PackedScene" uid="uid://bu44g42qoiwxi" path="res://src/flipper_lock/flipper_lock.tscn" id="11_485a5"]
 
 [node name="level_three" type="Node2D" unique_id=1109622888]
 
@@ -173,3 +174,7 @@ scale = Vector2(0.2, 0.2)
 
 [node name="BouncyBounce12" parent="." unique_id=1136263354 instance=ExtResource("10_ui1wb")]
 position = Vector2(896, 176)
+
+[node name="Node2D" parent="." unique_id=947622109 instance=ExtResource("11_485a5")]
+position = Vector2(259, 249)
+rotation = 1.5707964

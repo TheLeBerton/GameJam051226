@@ -20,18 +20,21 @@ texture = ExtResource("3_ndrrh")
 [node name="Slingshot" parent="." unique_id=1380338568 instance=ExtResource("3_ujva7")]
 position = Vector2(-12.000001, -9.000001)
 rotation = -0.60039324
+color = Color(0.7748794, 0.34995887, 0.13766474, 1)
 size = Vector2(28, 1)
 max_bend_depth = 10.0
 
 [node name="Slingshot2" parent="." unique_id=114310071 instance=ExtResource("3_ujva7")]
 position = Vector2(12, -9)
 rotation = 0.60039324
+color = Color(0.7764706, 0.34901962, 0.13725491, 1)
 size = Vector2(28, 1)
 max_bend_depth = 10.0
 
 [node name="Slingshot3" parent="." unique_id=775543646 instance=ExtResource("3_ujva7")]
 position = Vector2(0, 0.2)
 rotation = 3.1415927
+color = Color(0.7764706, 0.34901962, 0.13725491, 1)
 size = Vector2(8, 0.5)
 force = 750.0
 max_bend_depth = 5.0

@@ -46,6 +46,8 @@ size = Vector2(180, 6)
 [node name="Slingshot3" parent="StaticBody2D" unique_id=1976797575 instance=ExtResource("6_7q0y5")]
 position = Vector2(248, -192)
 size = Vector2(180, 9)
+force = 1000.0
+cooldown = 0.35
 
 [node name="Tunnels" parent="." unique_id=1462772568 instance=ExtResource("6_iwxro")]
 position_a = Vector2(565, 19)
@@ -178,3 +180,5 @@ position = Vector2(896, 176)
 [node name="Node2D" parent="." unique_id=947622109 instance=ExtResource("11_485a5")]
 position = Vector2(259, 249)
 rotation = 1.5707964
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1520393320]

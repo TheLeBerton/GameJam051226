@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://c5bev8p07o7hx" path="res://src/bouncer/bouncybounce/bouncy_bounce.tscn" id="8_byv5n"]
 [ext_resource type="PackedScene" uid="uid://dnnajc275leqs" path="res://src/saucer/saucer.tscn" id="9_uxi66"]
 [ext_resource type="PackedScene" uid="uid://byunab2lq0ev" path="res://src/tunnel/tunnel.tscn" id="10_36m1j"]
+[ext_resource type="PackedScene" uid="uid://bu44g42qoiwxi" path="res://src/flipper_lock/flipper_lock.tscn" id="11_36m1j"]
 
 [node name="LevelTwo" type="Node2D" unique_id=1982588912]
 
@@ -28,7 +29,7 @@ lock_right = NodePath("../Playfield/EnemyLock/FlipperLockRight")
 [node name="Tunnels" parent="." unique_id=1462772568 instance=ExtResource("10_36m1j")]
 points = 50
 position_a = Vector2(610, 327)
-position_b = Vector2(960, 450)
+position_b = Vector2(960, 500)
 direction_b = Vector2(1, 0.05)
 
 [node name="WallA" parent="." unique_id=1339007265 instance=ExtResource("6_11sau")]
@@ -112,3 +113,10 @@ scale = Vector2(3.0000002, 3.0000002)
 position = Vector2(696, 17.00003)
 rotation = 3.1415927
 scale = Vector2(3.0000002, 3.0000002)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1247523813]
+
+[node name="Node2D" parent="." unique_id=947622109 instance=ExtResource("11_36m1j")]
+position = Vector2(432, 456)
+rotation = -1.5707964
+side = 1

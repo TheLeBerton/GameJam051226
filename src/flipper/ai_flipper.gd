@@ -1,9 +1,10 @@
 extends Node
 class_name CoreEnemy
 
+enum difficulty {SIMPLE, AVERAGE, HARD}
 
 @export var detection_component : DetectionComponent 
-
+@export var AI_difficulty : difficulty = difficulty.SIMPLE
 @onready var flipper_right : RigidBody2D = $Flipper
 @onready var flipper_left : RigidBody2D = $Flipper2
 
@@ -17,11 +18,14 @@ var flipper_right_global_position = null
 
 var left_anim : Tween
 var right_anim : Tween
+var left_cooldown : float
+var right_cooldown : float
 var ball_is_in_range := false
 var balls_in_range := {}
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	assert(lock_left and lock_right, "CoreEnemy : assigne lock_left et lock_right dans l'inspecteur")
 	if lock_left and lock_right : 
 		flipper_left.place_on(lock_left)
 		flipper_right.place_on(lock_right)
@@ -36,32 +40,52 @@ func _ready() -> void:
 		detection_component.detected_out.connect(ball_out_range)
 		
 		
-func _process(_delta: float) -> void:
-	if ball_is_in_range : 
-		var nearest = wich_flipper_is_nearest(balls_in_range.keys()[0])
-		flip(nearest)
+func _physics_process(delta: float) -> void:
+	left_cooldown = maxf(left_cooldown - delta, 0.0)
+	right_cooldown = maxf(right_cooldown - delta, 0.0)
+	var nearest = _most_dangerous_ball()
+	if not nearest : 
+		return
+	
+	var t_left := _time_to_reach(nearest, flipper_left)
+	var t_right := _time_to_reach(nearest, flipper_right)
+	var cd := left_cooldown if t_left > t_right else right_cooldown
+	
+	if cd == 0.0 : 
+		var to_flip := flipper_left if t_left > t_right else flipper_right
+		flip(rad_to_deg(to_flip.lock.flip_angle()))
 		
+func _most_dangerous_ball():
+	var best : Ball = null
+	var best_time := INF
+	
+	for ball in balls_in_range.keys() : 
+		if not is_instance_valid(ball) : 
+			balls_in_range.erase(ball)
+			continue
+		var time_to_reach := minf(_time_to_reach(ball, flipper_left), _time_to_reach(ball, flipper_right))
+		if time_to_reach < best_time : 
+			best_time = time_to_reach
+			best = ball
+	return best
 
-
-func wich_flipper_is_nearest(ball : Node2D) -> int:
-	var ball_pos = ball.global_position
-	var distance_to_left = ball_pos.distance_to(flipper_left_global_position)
-	var distance_to_right = ball_pos.distance_to(flipper_right_global_position)
-	if distance_to_left < distance_to_right :
-		return -90
-	else : 
-		return 90
-		
+func _time_to_reach(ball : Ball, flipper : Flipper) -> float : 
+	if ball.linear_velocity.x < 0.0 : 
+		return INF
+	
+	var reach := flipper.get_point()[1].x
+	var dist := ball.global_position.distance_to(flipper.global_position) - reach
+	if dist <= 0.0 : 
+		return 0.0
+	return dist / maxf(ball.linear_velocity.length(), 1.0)
+	
 func ball_in_range(entity : Node2D) -> void : 
 	if entity is Ball :
 		balls_in_range[entity] = true 
-		ball_is_in_range = true 
 
 func ball_out_range(entity : Node2D) -> void : 
-	if entity is Ball :
-		balls_in_range.erase(entity)
-		if balls_in_range.is_empty() : 
-			ball_is_in_range = false
+	balls_in_range.erase(entity)
+
 		
 func flip(deg : int) -> void :
 	if deg == -90 :	

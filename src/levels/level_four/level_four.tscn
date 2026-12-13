@@ -18,3 +18,9 @@ metadata/_custom_type_script = "uid://ddjlsfnwpshxp"
 [node name="EnnemyFlippers" parent="." unique_id=585256097 instance=ExtResource("4_qe4g3")]
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2063156772]
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1140555546]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Node2D" unique_id=1494990830]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Node2D/StaticBody2D" unique_id=73535488]

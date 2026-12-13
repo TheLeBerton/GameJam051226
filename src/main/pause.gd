@@ -15,7 +15,6 @@ func _ready() -> void:
 
 func _unhandled_input(_event: InputEvent) -> void :
 	if Input.is_action_just_pressed("exit_key_pressed"):
-		print("EXIT PRESSED")
 		if get_tree().paused == true:
 			get_tree().paused = false
 			_center_container.visible = false

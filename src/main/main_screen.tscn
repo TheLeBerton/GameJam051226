@@ -128,13 +128,11 @@ offset_bottom = 7.5999985
 
 [node name="Help" parent="CanvasLayer" unique_id=323741917 instance=ExtResource("5_s0h07")]
 process_mode = 3
+mouse_filter = 2
 
 [node name="Pause" parent="CanvasLayer" unique_id=1610613304 instance=ExtResource("6_gx80m")]
 process_mode = 3
 z_index = 4
-anchors_preset = -1
-offset_right = 1152.0
-offset_bottom = 648.0
 mouse_filter = 2
 
 [node name="TestButton" type="Button" parent="CanvasLayer" unique_id=1474783878]

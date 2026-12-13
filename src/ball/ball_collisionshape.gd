@@ -7,8 +7,3 @@ func _ready() -> void:
 	var new_shape = CircleShape2D.new()
 	new_shape.radius = sprite_size
 	self.shape = new_shape
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass

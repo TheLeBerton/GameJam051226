@@ -3,7 +3,7 @@ extends Node2D
 @onready var game_finished_control : Control = $GameFinishedControl
 @onready var main_menu_path : String = "res://src/main/main_menu.tscn"
 @onready var pause_control : Control = $Pause
-
+@onready var camera : Camera2D = $Camera2D
 var actual_level : int = -1
 var actual_level_node : Node2D = null
 var _settings_scene_path : String = "res://src/settings/settings.tscn"

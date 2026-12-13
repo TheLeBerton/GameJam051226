@@ -130,3 +130,6 @@ anchors_preset = -1
 offset_right = 1152.0
 offset_bottom = 648.0
 mouse_filter = 2
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1674584739]
+anchor_mode = 0

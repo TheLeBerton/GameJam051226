@@ -17,6 +17,6 @@ func _ask_for_ball(entity : Node2D) -> void :
 			return
 		var nb_of_balls = randi_range(0, 3)
 		
-		for ball in nb_of_balls :
+		for ball in range(nb_of_balls) :
 			playfield.launch_ball(ball)
 			

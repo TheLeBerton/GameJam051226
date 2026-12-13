@@ -44,6 +44,7 @@ corner_scene = ExtResource("4_mx0ju")
 
 [node name="MegaBounce" parent="." unique_id=2138496116 instance=ExtResource("6_w16qn")]
 position = Vector2(576, 647)
+force = 1300.0
 major = 390
 minor = 30
 

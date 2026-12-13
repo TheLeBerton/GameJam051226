@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://erywkhg20mma"]
+
+[ext_resource type="Script" uid="uid://bpv8krjys88a6" path="res://src/MultiplyBallBonus/multiply_ball_bonus.gd" id="1_x4a6y"]
+[ext_resource type="Script" uid="uid://dtjgf0sbfjubq" path="res://src/flipper/detection_component.gd" id="2_x4a6y"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iq6pp"]
+size = Vector2(40, 16)
+
+[node name="MultiplyBallBonus" type="Node2D" unique_id=1092694333]
+script = ExtResource("1_x4a6y")
+
+[node name="Sprite2D" type="ColorRect" parent="." unique_id=1544121232]
+custom_minimum_size = Vector2(40, 16)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 40.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Sprite2D" unique_id=841255687]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 10
+text = "BALLS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2032623888]
+script = ExtResource("2_x4a6y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=662346989]
+position = Vector2(20, 8)
+shape = SubResource("RectangleShape2D_iq6pp")

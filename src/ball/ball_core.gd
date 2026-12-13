@@ -9,6 +9,7 @@ class_name Ball
 
 func _ready() -> void :
 	print("yolo")
+	add_to_group("ball")
 	body_entered.connect(_bind_last_team)
 
 func _bind_last_team(body: Node2D) -> void:

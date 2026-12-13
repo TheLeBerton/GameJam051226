@@ -13,6 +13,10 @@ func _on_body_entered(body: Node2D) -> void:
 	if body is not Ball : 
 		return 
 	
+	body.score_anim_component.show_score(50, body.last_team == "player")
 	body.queue_free()
-	ScoreManager.add_points(body.last_team, 50) 
-	playfield.launch_ball.call_deferred()
+	ScoreManager.add_points(body.last_team, 50)
+	
+	var balls := get_tree().get_nodes_in_group("ball")
+	if not balls : 
+		playfield.launch_ball.call_deferred()

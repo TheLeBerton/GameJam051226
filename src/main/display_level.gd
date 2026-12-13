@@ -17,7 +17,7 @@ func setup(callable : Callable) -> void :
 		new_button.add_theme_stylebox_override("disabled", preload("res://themes/button_style.tres"))
 		new_button.add_theme_stylebox_override("hover", preload("res://themes/button_style_hover.tres"))
 		new_button.add_theme_stylebox_override("focus", preload("res://themes/button_style.tres"))
-		new_button.size = Vector2(150.0, 150.0)
+		new_button.custom_minimum_size = Vector2(50.0, 50.0)
 		if level_unlocked[key][0] == false : 
 			new_button.disabled = true
 			new_button.modulate = Color(1.0, 0.3, 0.3, 1.0)

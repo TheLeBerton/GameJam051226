@@ -54,6 +54,10 @@ func _bounce_that_ball(body: Node2D) -> void:
 		return
 	
 	_stream.play()
+	if body is Ball:
+		print("HEREe")
+		ScoreManager.add_points(body.last_team, points)
+		body.score_anim_component.show_score(points, body.last_team == "player")
 	vel -= normal * vel.dot(normal)
 	body.linear_velocity = vel + normal * force
 	if _tween != null:

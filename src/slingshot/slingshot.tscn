@@ -9,6 +9,7 @@ size = Vector2(100, 5)
 
 [node name="Slingshot" type="Area2D" unique_id=1380338568]
 script = ExtResource("1_ijcun")
+points = 7
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1655589879]
 script = ExtResource("2_oi5fo")

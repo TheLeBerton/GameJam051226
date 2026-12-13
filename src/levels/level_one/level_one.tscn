@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://cry4glbkxpd77" path="res://src/bouncer/megabounce/mega_bounce.tscn" id="10_waveg"]
 [ext_resource type="AudioStream" uid="uid://wrq0jgf76pd3" path="res://assets/music/music1.mp3" id="11_y8vlk"]
 [ext_resource type="PackedScene" uid="uid://erywkhg20mma" path="res://src/MultiplyBallBonus/multiply_ball_bonus.tscn" id="12_y38ah"]
+[ext_resource type="PackedScene" uid="uid://b04yrri5klwxv" path="res://src/RotateCameraTrap/rotate_camera_trap.tscn" id="13_bc5gj"]
 
 [node name="LevelOne" type="Node2D" unique_id=191085781]
 script = ExtResource("1_gln1t")
@@ -232,4 +233,8 @@ scale = Vector2(0.2, 0.2)
 
 [node name="MultiplyBallBonus" parent="." unique_id=1092694333 node_paths=PackedStringArray("playfield") instance=ExtResource("12_y38ah")]
 position = Vector2(280, 323)
+playfield = NodePath("../Playfield")
+
+[node name="RotateCameraTrap" parent="." unique_id=1081076137 node_paths=PackedStringArray("playfield") instance=ExtResource("13_bc5gj")]
+position = Vector2(280, 302)
 playfield = NodePath("../Playfield")

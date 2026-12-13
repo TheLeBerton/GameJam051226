@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b8icxaoeypoxm"]
+
+[ext_resource type="PackedScene" uid="uid://874vjaykcf2n" path="res://src/playfield/playfield.tscn" id="1_5pii6"]
+[ext_resource type="PackedScene" uid="uid://cywv8ifjyd4wa" path="res://src/flipper/player_flipper.tscn" id="1_nsc2l"]
+[ext_resource type="Script" uid="uid://ddjlsfnwpshxp" path="res://lock_manager.gd" id="3_k2vyf"]
+[ext_resource type="PackedScene" uid="uid://dwivlcl01822e" path="res://src/flipper/ennemy_flipper.tscn" id="4_qe4g3"]
+
+[node name="level_four" type="Node2D" unique_id=1667835278]
+
+[node name="PlayerFlipper" parent="." unique_id=730178459 instance=ExtResource("1_nsc2l")]
+
+[node name="Playfield" parent="." unique_id=1181016137 instance=ExtResource("1_5pii6")]
+
+[node name="LockManager" type="Node2D" parent="." unique_id=720215679]
+script = ExtResource("3_k2vyf")
+metadata/_custom_type_script = "uid://ddjlsfnwpshxp"
+
+[node name="EnnemyFlippers" parent="." unique_id=585256097 instance=ExtResource("4_qe4g3")]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2063156772]

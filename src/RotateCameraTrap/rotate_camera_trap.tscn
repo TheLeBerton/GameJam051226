@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://b04yrri5klwxv"]
+
+[ext_resource type="Script" uid="uid://d2pitjn1l5ufn" path="res://src/RotateCameraTrap/rotate_camera_trap.gd" id="1_1f4pp"]
+[ext_resource type="Script" uid="uid://dtjgf0sbfjubq" path="res://src/flipper/detection_component.gd" id="1_d4anm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iq6pp"]
+
+[node name="RotateCameraTrap" type="Node2D" unique_id=1081076137]
+script = ExtResource("1_1f4pp")
+
+[node name="Sprite2D" type="ColorRect" parent="." unique_id=1521431247]
+custom_minimum_size = Vector2(20, 20)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.7058824, 0, 0.06666667, 1)
+
+[node name="Label" type="Label" parent="Sprite2D" unique_id=507660471]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 7
+text = "TRAP"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1291394670]
+script = ExtResource("1_d4anm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1619386991]
+shape = SubResource("RectangleShape2D_iq6pp")

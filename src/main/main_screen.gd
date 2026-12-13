@@ -1,9 +1,10 @@
 extends Node2D
 
-@onready var game_finished_control : Control = $GameFinishedControl
+@onready var game_finished_control : Control = $CanvasLayer/GameFinishedControl
 @onready var main_menu_path : String = "res://src/main/main_menu.tscn"
-@onready var pause_control : Control = $Pause
+@onready var pause_control : Control = $CanvasLayer/Pause
 @onready var camera : Camera2D = $Camera2D
+var camera_animation : Tween = null
 var actual_level : int = -1
 var actual_level_node : Node2D = null
 var _settings_scene_path : String = "res://src/settings/settings.tscn"
@@ -54,3 +55,14 @@ func _go_home() -> void:
 func _open_settings() -> void:
 	get_tree().paused = false
 	get_tree().change_scene_to_file(_settings_scene_path)
+	
+func operate_camera_rotation() -> void :
+	if camera_animation and camera_animation.is_running() :
+		return
+	camera_animation = create_tween()
+
+	camera_animation.tween_property(camera, "rotation", camera.rotation + PI, 1.0)
+
+
+func _on_button_pressed() -> void:
+	operate_camera_rotation()

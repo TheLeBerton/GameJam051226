@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://dnnajc275leqs" path="res://src/saucer/saucer.tscn" id="9_uxi66"]
 [ext_resource type="PackedScene" uid="uid://byunab2lq0ev" path="res://src/tunnel/tunnel.tscn" id="10_36m1j"]
 [ext_resource type="PackedScene" uid="uid://bu44g42qoiwxi" path="res://src/flipper_lock/flipper_lock.tscn" id="11_36m1j"]
+[ext_resource type="AudioStream" uid="uid://wrq0jgf76pd3" path="res://assets/music/music1.mp3" id="12_xt544"]
 
 [node name="LevelTwo" type="Node2D" unique_id=1982588912]
 
@@ -114,9 +115,12 @@ position = Vector2(696, 17.00003)
 rotation = 3.1415927
 scale = Vector2(3.0000002, 3.0000002)
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1247523813]
-
 [node name="Node2D" parent="." unique_id=947622109 instance=ExtResource("11_36m1j")]
 position = Vector2(432, 456)
 rotation = -1.5707964
 side = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=335378302]
+stream = ExtResource("12_xt544")
+autoplay = true
+bus = &"Music"

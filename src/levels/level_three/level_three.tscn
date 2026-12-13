@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://dnnajc275leqs" path="res://src/saucer/saucer.tscn" id="9_mls6l"]
 [ext_resource type="PackedScene" uid="uid://c5bev8p07o7hx" path="res://src/bouncer/bouncybounce/bouncy_bounce.tscn" id="10_ui1wb"]
 [ext_resource type="PackedScene" uid="uid://bu44g42qoiwxi" path="res://src/flipper_lock/flipper_lock.tscn" id="11_485a5"]
+[ext_resource type="AudioStream" uid="uid://wrq0jgf76pd3" path="res://assets/music/music1.mp3" id="12_egoy6"]
 
 [node name="level_three" type="Node2D" unique_id=1109622888]
 
@@ -181,4 +182,7 @@ position = Vector2(896, 176)
 position = Vector2(259, 249)
 rotation = 1.5707964
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1520393320]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1511000761]
+stream = ExtResource("12_egoy6")
+autoplay = true
+bus = &"Music"
